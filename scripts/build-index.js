@@ -53,6 +53,9 @@ function updatedOf(file) {
   return new Date().toISOString().slice(0, 10);
 }
 
+// Add a GitHub link under every evidence screenshot first (idempotent).
+require('./add-evidence-links').run(walk(ROOT, []).sort());
+
 const docs = walk(ROOT, []).sort().map(function (rel) {
   const folder = path.posix.dirname(rel);
   return {
