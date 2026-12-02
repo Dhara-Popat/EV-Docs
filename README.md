@@ -30,6 +30,13 @@ EV-Automation-Docs/
 3. Commit and push to `main`. GitHub Pages publishes the change within about a minute.
 4. For a new document, add its `<file-name> (GitHub link)` Google Doc to the matching Drive folder. An update keeps the same link, so the doc doesn't change.
 
+Links follow changes automatically: `build-index.js` rebuilds every evidence link from its current path on each run.
+
+**Delete guard:** the pre-commit hook (`scripts/hooks/pre-commit`, which runs `scripts/check-deletes.js`) blocks a commit
+that deletes or renames a report, or an evidence file a report still uses. It lists the reports that use each file.
+Ask first; only after confirmation commit with `EV_DOCS_CONFIRM_DELETE=1 git commit …`.
+After a fresh clone, enable the hook once: `git config core.hooksPath scripts/hooks`.
+
 Document links:
 - Rendered: `https://dhara-popat.github.io/EV-Docs/<path>`
 - Source: `https://github.com/Dhara-Popat/EV-Docs/blob/main/<path>`

@@ -1,0 +1,3 @@
+#!/bin/sh
+# EV-Docs pre-commit: block deleting reports/evidence that are still used, until the user confirms.
+exec node "$(git rev-parse --show-toplevel)/scripts/check-deletes.js"
