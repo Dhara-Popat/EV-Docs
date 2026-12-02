@@ -15,7 +15,8 @@ The folders mirror the EV Google Drive folder (`1pfv_htsauxYUaMXOxs0S44UmV6FK0pn
 EV-QA-Doubts-and-Bugs-Tracker.html        Drive folder root
 EV-Automation-Docs/
   DO/                                     DO module reports
-    evidence/                             screenshots (041-050/, all/G1…G8/, auto/), kept only here and not in Drive
+                                          (evidence screenshots are NOT stored here: they live in the private repo
+                                           Dhara-Popat/evergreen-automation under docs/qa/<module>/evidence/)
   Quotation/                              Quotation module reports
   <Module>/                               new modules: short module code, same as the Drive folder name
 ```
@@ -25,8 +26,10 @@ EV-Automation-Docs/
 1. Put the `.html` file in the folder that matches its Drive location, using the same file name. To update a
    document, overwrite the existing file. Never add a second copy under a new name.
 2. Run `node scripts/build-index.js`. It adds a GitHub link under every evidence screenshot
-   (`scripts/add-evidence-links.js`) and regenerates `index.html` and `LINKS.csv`. Copy the report's evidence images
-   first: the script warns about any image it can't find in the repo.
+   (`scripts/add-evidence-links.js`), pointing at the private evergreen-automation repo
+   (`https://github.com/Dhara-Popat/evergreen-automation/blob/main/docs/qa/<module>/evidence/…`, collaborators only),
+   and regenerates `index.html` and `LINKS.csv`. Commit and push the evidence images to evergreen-automation first: the
+   script warns about any image it can't find there.
 3. Commit and push to `main`. GitHub Pages publishes the change within about a minute.
 4. For a new document, add its `<file-name> (GitHub link)` Google Doc to the matching Drive folder. An update keeps the same link, so the doc doesn't change.
 

@@ -4,8 +4,8 @@
  *
  * Blocks a commit that:
  *   - deletes or renames a report (.html), whose Drive "(GitHub link)" doc would then break, or
- *   - deletes or renames an evidence file that a report still references, or
- *   - leaves any report pointing at an evidence file that is not in the repo.
+ *   - leaves any report linking to an evidence image that is missing from evergreen-automation
+ *     (evidence lives there, not in EV-Docs).
  * It prints which reports use each file, so the user can be asked first.
  *
  * Only after the user has confirmed, commit with:   EV_DOCS_CONFIRM_DELETE=1 git commit ...
@@ -16,7 +16,7 @@
 const fs = require('fs');
 const path = require('path');
 const { execSync } = require('child_process');
-const { references } = require('./add-evidence-links');
+const { references, AUTOMATION_DIR } = require('./add-evidence-links');
 
 const ROOT = path.resolve(__dirname, '..');
 function git(cmd) { return execSync('git ' + cmd, { cwd: ROOT, stdio: ['ignore', 'pipe', 'ignore'] }).toString(); }
@@ -50,11 +50,14 @@ removed.forEach(function (p) {
     problems.push('EVIDENCE removed but still used: ' + p + '\n      Used in: ' + usedBy[p].join(', '));
   }
 });
-Object.keys(usedBy).forEach(function (p) {
-  if (!tracked.has(p) && removed.indexOf(p) === -1) {
-    problems.push('MISSING evidence: ' + p + '\n      Used in: ' + usedBy[p].join(', '));
-  }
-});
+// Evidence lives in evergreen-automation; flag report links that point at images missing there.
+if (fs.existsSync(AUTOMATION_DIR)) {
+  Object.keys(usedBy).forEach(function (p) {
+    if (!fs.existsSync(path.join(AUTOMATION_DIR, p))) {
+      problems.push('MISSING evidence in evergreen-automation: ' + p + '\n      Used in: ' + usedBy[p].join(', '));
+    }
+  });
+}
 
 if (!problems.length) process.exit(0);
 console.error('\nEV-Docs delete guard: this commit removes or breaks documents that reports use.\n');
