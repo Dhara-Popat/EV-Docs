@@ -24,7 +24,9 @@ EV-Automation-Docs/
 
 1. Put the `.html` file in the folder that matches its Drive location, using the same file name. To update a
    document, overwrite the existing file. Never add a second copy under a new name.
-2. Run `node scripts/build-index.js`. It regenerates `index.html` and `LINKS.csv`.
+2. Run `node scripts/build-index.js`. It adds a GitHub link under every evidence screenshot
+   (`scripts/add-evidence-links.js`) and regenerates `index.html` and `LINKS.csv`. Copy the report's evidence images
+   first: the script warns about any image it can't find in the repo.
 3. Commit and push to `main`. GitHub Pages publishes the change within about a minute.
 4. For a new document, add its `<file-name> (GitHub link)` Google Doc to the matching Drive folder. An update keeps the same link, so the doc doesn't change.
 
