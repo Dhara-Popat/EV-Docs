@@ -1,0 +1,87 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Evergreen ERP — Quotation QA — Execution</title><style>
+@import url('https://fonts.googleapis.com/css2?family=Urbanist:wght@400;500;600;700&family=Inter:wght@300;400;500;600&family=Roboto+Mono:wght@600;700&display=swap');
+:root{--navy:#0e1728;--navy-soft:rgba(14,23,40,.60);--navy-muted:rgba(14,23,40,.38);--navy-faint:rgba(14,23,40,.06);--navy-border:rgba(14,23,40,.10);
+--coral:#f3645c;--amber:#f4ae28;--teal:#1bbc9b;--blue:#446cb3;--status-done:#1bbc9b;--status-wip:#f4ae28;--status-blocked:#f3645c;--status-review:#446cb3;
+--done-bg:rgba(27,188,155,.10);--wip-bg:rgba(244,174,40,.10);--blocked-bg:rgba(243,100,92,.10);--todo-bg:rgba(14,23,40,.05);--review-bg:rgba(68,108,179,.10);
+--bg:#f4f5f8;--surface:#fff;--topbar-bg:#0e1728;--font-h:'Urbanist',-apple-system,sans-serif;--font:'Inter',-apple-system,sans-serif;--font-mono:'Roboto Mono',monospace;--gap:24px;--radius:10px;--card-p:24px}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}html{font-size:15px}
+body{font-family:var(--font);background:var(--bg);color:var(--navy);min-height:100vh;-webkit-font-smoothing:antialiased;font-size:14px}
+.topbar{position:sticky;top:0;z-index:100;background:var(--topbar-bg);display:flex;align-items:center;justify-content:space-between;padding:0 var(--gap);height:60px;border-bottom:1px solid rgba(255,255,255,.07)}
+.topbar-left,.topbar-right{display:flex;align-items:center;gap:14px}.project-name{font-family:var(--font-h);font-size:16px;font-weight:600;color:#fff;letter-spacing:-.02em}
+.sprint-badge{font-family:var(--font-mono);font-size:11px;font-weight:600;background:rgba(255,255,255,.10);color:rgba(255,255,255,.75);padding:3px 10px;border-radius:20px;letter-spacing:.04em}
+.date-label{font-size:12px;color:rgba(255,255,255,.55)}.topnav a{font-size:12px;color:rgba(255,255,255,.7);text-decoration:none;padding:4px 8px;border-radius:6px}.topnav a.on,.topnav a:hover{background:rgba(255,255,255,.12);color:#fff}
+.dashboard{max-width:1440px;margin:0 auto;padding:var(--gap);display:flex;flex-direction:column;gap:var(--gap)}
+.section-label{font-family:var(--font-h);font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--coral);margin-bottom:12px}
+.page-title{font-family:var(--font-h);font-size:32px;font-weight:600;letter-spacing:-.03em}.page-sub{font-size:14px;color:var(--navy-soft);margin-top:6px;line-height:1.6}
+.kpi-row{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--gap)}.kpi-card{background:var(--surface);border-radius:var(--radius);padding:var(--card-p);border:1px solid var(--navy-border);border-top:3px solid var(--coral);display:flex;flex-direction:column;gap:8px}
+.kpi-card.am{border-top-color:var(--amber)}.kpi-card.tl{border-top-color:var(--teal)}.kpi-card.bl{border-top-color:var(--blue)}
+.kpi-val{font-family:var(--font-h);font-size:36px;font-weight:700;letter-spacing:-.04em;line-height:1}.kpi-lbl{font-size:14px;font-weight:500;color:var(--navy-soft)}.kpi-delta{font-size:12px;font-weight:600;color:var(--navy-soft)}
+.card{background:var(--surface);border-radius:var(--radius);border:1px solid var(--navy-border);padding:var(--card-p)}.card-title{font-family:var(--font-h);font-size:18px;font-weight:600;letter-spacing:-.02em;margin-bottom:16px}
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:var(--gap)}.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--gap)}
+.chip{display:inline-flex;align-items:center;gap:5px;padding:3px 10px;border-radius:20px;font-size:12px;font-weight:600;letter-spacing:.02em;white-space:nowrap}
+.chip::before{content:'';width:6px;height:6px;border-radius:50%;background:currentColor;opacity:.8}.chip.done{background:var(--done-bg);color:var(--status-done)}.chip.wip{background:var(--wip-bg);color:#b77b06}
+.chip.blocked{background:var(--blocked-bg);color:var(--status-blocked)}.chip.todo{background:var(--todo-bg);color:var(--navy-muted)}.chip.review{background:var(--review-bg);color:var(--status-review)}
+.progress-wrap{display:flex;flex-direction:column;gap:12px}.progress-meta{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:5px}.progress-name{font-size:14px;font-weight:500}
+.progress-pct{font-family:var(--font-mono);font-size:12px;font-weight:600;color:var(--navy-soft)}.progress-bar{height:6px;background:var(--navy-faint);border-radius:3px;overflow:hidden;display:flex}
+.progress-fill{height:100%;background:var(--coral)}.progress-fill.tl{background:var(--teal)}.progress-fill.am{background:var(--amber)}.progress-fill.bl{background:var(--blue)}
+.filters{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:16px}.filters label{font-size:12px;font-weight:600;color:var(--navy-soft);display:flex;flex-direction:column;gap:4px}
+.filters select,.filters input{font-family:var(--font);font-size:14px;padding:7px 10px;border:1px solid var(--navy-border);border-radius:8px;background:#fff;color:var(--navy);min-width:150px}
+.filters input{min-width:260px}.count-note{font-family:var(--font-mono);font-size:12px;color:var(--navy-soft);margin-left:auto}
+.table-wrap{overflow-x:auto}table.t{width:100%;border-collapse:collapse;font-size:14px}
+table.t th{font-family:var(--font-h);font-size:11px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--navy-muted);padding:8px 10px;text-align:left;border-bottom:2px solid var(--navy-faint);position:sticky;top:60px;background:#fff;cursor:pointer;white-space:nowrap}
+table.t td{padding:10px;border-bottom:1px solid var(--navy-faint);vertical-align:top;line-height:1.5}table.t tbody tr:nth-child(even) td{background:#fafbfc}table.t tbody tr:hover td{background:var(--navy-faint)}
+.mono,.task-id{font-family:var(--font-mono);font-size:12px;font-weight:600}.muted{color:var(--navy-soft)}.small{font-size:12px}.src{font-family:var(--font-mono);font-size:12px;color:var(--blue);word-break:break-all}
+details summary{cursor:pointer;color:var(--blue);font-size:13px;font-weight:500}ol.steps{padding-left:18px}ol.steps li{margin:2px 0}
+pre.err{white-space:pre-wrap;word-break:break-word;font-family:var(--font-mono);font-size:12px;background:#fff6f5;border-left:3px solid var(--coral);padding:10px;border-radius:6px;max-height:320px;overflow:auto;margin-top:6px}
+pre.log{white-space:pre-wrap;font-family:var(--font-mono);font-size:12px;background:var(--navy-faint);padding:10px;border-radius:6px;max-height:260px;overflow:auto}
+.bug{border-left:3px solid var(--coral)}.bug.Suspected{border-left-color:var(--amber)}.bug-head{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:10px}
+.kv{display:grid;grid-template-columns:180px 1fr;gap:6px 16px;font-size:14px}.kv dt{font-weight:600;color:var(--navy-soft)}.shot{max-width:100%;border:1px solid var(--navy-border);border-radius:8px;margin-top:8px}
+.blocker-item{display:flex;gap:12px;padding:12px;border-radius:8px;background:rgba(243,100,92,.05);border-left:3px solid var(--coral);margin-bottom:10px}
+.note{padding:12px 14px;border-radius:8px;background:var(--review-bg);font-size:14px;line-height:1.6}.warn{background:var(--wip-bg)}
+.dash-footer{border-top:1px solid var(--navy-border);padding:20px var(--gap);display:flex;align-items:center;justify-content:space-between;font-size:12px;color:var(--navy-muted)}
+.dash-footer-logo{display:flex;align-items:center;gap:8px;opacity:.7}a{color:var(--blue)}
+@media (max-width:900px){.kpi-row,.grid-2,.grid-3{grid-template-columns:1fr 1fr}}
+</style></head><body>
+<header class="topbar"><div class="topbar-left"><svg viewBox="0 0 20 20" fill="none" width="22" height="22" style="flex-shrink:0" aria-hidden="true">
+<defs><mask id="tm" style="mask-type:alpha" maskUnits="userSpaceOnUse" x="0" y="0" width="20" height="20"><path d="M10 0L20 20H0L10 0Z" fill="white"/></mask></defs>
+<g mask="url(#tm)"><path d="M10 0L20 20H0L10 0Z" fill="#D8D8D8"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M-7.45312 2.9248L24.4191 -2.76032L4.69667 10.4841L-7.45312 2.9248Z" fill="#F3645C"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M24.2153 -2.7075L21.7705 21.1798L4.77848 10.4186L24.2153 -2.7075Z" fill="#F9C55C"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M4.66783 10.3271L10.1759 13.7964L-0.674955 20.4146L4.66783 10.3271Z" fill="#1BBC9B"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M10.0982 13.7471L-0.617188 20.3794L20.0039 20.0062L10.0982 13.7471Z" fill="#446CB3"/></g></svg><span class="project-name">Evergreen ERP · Quotation Module QA</span><span class="sprint-badge">Execution</span></div>
+<div class="topbar-right"><nav class="topnav"><a href="quotation-test-cases.html" class="">Test Cases</a><a href="quotation-test-execution-report.html" class="on">Execution</a><a href="quotation-bug-report.html" class="">Bugs</a><a href="quotation-coverage-report.html" class="">Coverage</a><a href="rules-matrix.md">Rules Matrix</a></nav><span class="date-label">Run: 26/11/2026, 20:29:10 IST</span></div></header>
+<main class="dashboard"><div><div class="section-label">Execution</div><h1 class="page-title">Quotation Module — Test Execution Report</h1><p class="page-sub">Results of the latest execution of each test case (Playwright, local stack). Failures carry the error, screenshots, trace and video captured by Playwright.</p></div>
+<div class="kpi-row"><div class="kpi-card "><div class="kpi-val">0</div><div class="kpi-lbl">Executed</div><div class="kpi-delta">of 0 test cases</div></div><div class="kpi-card tl"><div class="kpi-val">0</div><div class="kpi-lbl">Passed</div><div class="kpi-delta">— pass rate</div></div>
+<div class="kpi-card am"><div class="kpi-val">0</div><div class="kpi-lbl">Failed</div><div class="kpi-delta">Blocked 0</div></div><div class="kpi-card bl"><div class="kpi-val">0</div><div class="kpi-lbl">Skipped / Not run</div><div class="kpi-delta">Skipped 0 · Not run 0</div></div></div>
+<div class="grid-2"><div class="card"><div class="section-label">Run</div><div class="card-title">Execution details</div><dl class="kv">
+<dt>Overall Playwright status</dt><dd><span class="chip done">passed</span></dd><dt>Scope</dt><dd>Partial run: test qa-tests/quotation/negative --list --output=test-results/qa-probe</dd>
+<dt>Started / finished</dt><dd>26/11/2026, 20:29:10 → 26/11/2026, 20:29:10 (0s)</dd>
+<dt>Environment</dt><dd class="mono">TEST_ENV=local · http://localhost:3002</dd><dt>Workers</dt><dd>1 (serial)</dd><dt>Playwright</dt><dd class="mono">1.65.1</dd>
+<dt>Prerequisite data</dt><dd><span class="chip todo">Not Run</span> built / resumed this run </dd>
+</dl></div><div class="card"><div class="section-label">Breakdown</div><div class="card-title">By category</div><div class="progress-wrap"></div>
+<div class="card-title" style="margin-top:20px">By module</div><div class="progress-wrap"></div></div></div>
+<div class="card"><div class="section-label">Results</div><div class="card-title">Test execution results (failures first)</div>
+<div class="filters" data-filter-table="ex-table"><label>Status<select data-key="status"><option value="">All</option></select></label><label>Category<select data-key="category"><option value="">All</option></select></label><label>Module<select data-key="module"><option value="">All</option></select></label><label>Search<input type="search" placeholder="ID, field, text…"></label><span class="count-note"></span></div>
+<div class="table-wrap"><table class="t" id="ex-table"><thead><tr><th>ID</th><th>Test</th><th>Category</th><th>Status</th><th>Duration</th><th>Finished</th><th>Actual result / evidence</th></tr></thead><tbody></tbody></table></div></div></main>
+<footer class="dash-footer"><div class="dash-footer-logo"><svg viewBox="0 0 20 20" fill="none" width="16" height="16" style="flex-shrink:0" aria-hidden="true">
+<defs><mask id="tfm" style="mask-type:alpha" maskUnits="userSpaceOnUse" x="0" y="0" width="20" height="20"><path d="M10 0L20 20H0L10 0Z" fill="white"/></mask></defs>
+<g mask="url(#tfm)"><path d="M10 0L20 20H0L10 0Z" fill="#D8D8D8"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M-7.45312 2.9248L24.4191 -2.76032L4.69667 10.4841L-7.45312 2.9248Z" fill="#F3645C"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M24.2153 -2.7075L21.7705 21.1798L4.77848 10.4186L24.2153 -2.7075Z" fill="#F9C55C"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M4.66783 10.3271L10.1759 13.7964L-0.674955 20.4146L4.66783 10.3271Z" fill="#1BBC9B"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M10.0982 13.7471L-0.617188 20.3794L20.0039 20.0062L10.0982 13.7471Z" fill="#446CB3"/></g></svg><span>Alchemy Technologies</span></div>
+<span>Generated from actual Playwright results · Partial run: test qa-tests/quotation/negative --list --output=test-results/qa-probe · 26/11/2026, 20:29:10 · Confidential</span></footer>
+<script>
+document.querySelectorAll('[data-filter-table]').forEach(function(box){
+  var table=document.getElementById(box.getAttribute('data-filter-table'));if(!table)return;
+  var rows=[].slice.call(table.tBodies[0].rows);var note=box.querySelector('.count-note');
+  function apply(){var sel={};box.querySelectorAll('select[data-key]').forEach(function(s){if(s.value)sel[s.getAttribute('data-key')]=s.value});
+    var q=(box.querySelector('input[type=search]')||{}).value;q=(q||'').toLowerCase();var shown=0;
+    rows.forEach(function(r){var ok=Object.keys(sel).every(function(k){return (r.getAttribute('data-'+k)||'')===sel[k]})&&(!q||r.textContent.toLowerCase().indexOf(q)>=0);
+      r.style.display=ok?'':'none';if(ok)shown++});if(note)note.textContent=shown+' of '+rows.length+' shown'}
+  box.querySelectorAll('select,input').forEach(function(el){el.addEventListener('input',apply)});apply();
+  [].slice.call(table.tHead.rows[0].cells).forEach(function(th,i){var asc=true;th.title='Sort';th.addEventListener('click',function(){
+    rows.sort(function(a,b){var x=a.cells[i].innerText.trim(),y=b.cells[i].innerText.trim();var c=x.localeCompare(y,undefined,{numeric:true});return asc?c:-c});
+    asc=!asc;rows.forEach(function(r){table.tBodies[0].appendChild(r)})})});
+});</script></body></html>

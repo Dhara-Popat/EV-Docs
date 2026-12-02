@@ -1,0 +1,32 @@
+# EV-Docs
+
+All HTML documentation for the EV project in one place: QA execution reports, trackers and other generated pages.
+
+- **Browse (rendered):** https://dhara-popat.github.io/EV-Docs/
+- **Link list:** [LINKS.csv](LINKS.csv). The same list is kept in Google Drive as the sheet `EV-Docs-GitHub-Links`, stored in the EV Drive folder.
+
+## Folder structure
+
+The folders mirror the EV Google Drive folder (`1pfv_htsauxYUaMXOxs0S44UmV6FK0pnh`):
+
+```
+EV-QA-Doubts-and-Bugs-Tracker.html        Drive folder root
+EV-Automation-Docs/
+  DO/                                     DO module reports
+  Quotation/                              Quotation module reports
+  <Module>/                               new modules: short module code, same as the Drive folder name
+```
+
+## Adding or updating a document
+
+1. Put the `.html` file in the folder that matches its Drive location, using the same file name. To update a
+   document, overwrite the existing file. Never add a second copy under a new name.
+2. Run `node scripts/build-index.js`. It regenerates `index.html` and `LINKS.csv`.
+3. Commit and push to `main`. GitHub Pages publishes the change within about a minute.
+4. Refresh the `EV-Docs-GitHub-Links` sheet in Drive from `LINKS.csv`.
+
+Document links:
+- Rendered: `https://dhara-popat.github.io/EV-Docs/<path>`
+- Source: `https://github.com/Dhara-Popat/EV-Docs/blob/main/<path>`
+
+> This repository is **public**. Before you push, check that a document contains no credentials, tokens or other private data.
