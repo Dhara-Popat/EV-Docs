@@ -68,7 +68,8 @@ const docs = walk(ROOT, []).sort().map(function (rel) {
 
 // ---- LINKS.csv -------------------------------------------------------------
 const header = ['Folder', 'File', 'Title', 'GitHub Pages link (rendered)', 'GitHub source link', 'Last updated'];
-const rows = [header].concat(docs.map(function (d) { return [d.folder, d.file, d.title, d.pages, d.source, d.updated]; }));
+const indexRow = ['(index)', 'index.html', 'EV-Docs — all documents', PAGES, 'https://github.com/' + OWNER + '/' + REPO, new Date().toISOString().slice(0, 10)];
+const rows = [header, indexRow].concat(docs.map(function (d) { return [d.folder, d.file, d.title, d.pages, d.source, d.updated]; }));
 fs.writeFileSync(path.join(ROOT, 'LINKS.csv'), rows.map(function (r) { return r.map(csv).join(','); }).join('\n') + '\n');
 
 // ---- index.html ------------------------------------------------------------
