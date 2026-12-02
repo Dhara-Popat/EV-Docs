@@ -15,6 +15,7 @@ The folders mirror the EV Google Drive folder (`1pfv_htsauxYUaMXOxs0S44UmV6FK0pn
 EV-QA-Doubts-and-Bugs-Tracker.html        Drive folder root
 EV-Automation-Docs/
   DO/                                     DO module reports
+    evidence/                             screenshots (041-050/, all/G1…G8/, auto/), kept only here and not in Drive
   Quotation/                              Quotation module reports
   <Module>/                               new modules: short module code, same as the Drive folder name
 ```
