@@ -68,8 +68,8 @@
     </g>
   </svg>
   <span class="name">Evergreen QA · Doubts &amp; Bugs Tracker</span>
-  <span class="badge">v1</span>
-  <span class="date">Last updated 2026-12-02</span>
+  <span class="badge">v2</span>
+  <span class="date">Last updated 2026-12-03</span>
 </div>
 
 <main>
@@ -77,9 +77,9 @@
   <p class="lede">A running record of QA questions and defects, grouped by module. Doubts stay doubts until they are clarified; nothing is listed as a bug unless it has been confirmed.</p>
 
   <div class="kpis">
-    <div class="kpi"><div class="num">2</div><div class="lbl">Total entries</div></div>
+    <div class="kpi"><div class="num">3</div><div class="lbl">Total entries</div></div>
     <div class="kpi"><div class="num">1</div><div class="lbl">Open doubts (pending clarification)</div></div>
-    <div class="kpi"><div class="num">1</div><div class="lbl">Open bugs</div></div>
+    <div class="kpi"><div class="num">2</div><div class="lbl">Open bugs</div></div>
     <div class="kpi"><div class="num">0</div><div class="lbl">Resolved / closed</div></div>
   </div>
 
@@ -130,6 +130,21 @@
             <td class="mono">2026-12-02</td>
             <td>—</td>
           </tr>
+          <tr>
+            <td class="id">DO-BUG-002</td>
+            <td>DO Listing · column filters (Pending PMDC / Despatched / Issued)</td>
+            <td>
+              <b>Pending PMDC / Despatched / Issued filters show the placeholder "Min", but the filter is a contains-match with no minimum logic</b>
+              <ul>
+                <li><b>Expected:</b> a neutral search hint, for example "Q" like the other column filters. The exact text is the BA's call.</li>
+                <li><b>Actual:</b> "Min" in all three filter boxes.</li>
+                <li>Seen on: Documentations › Delivery Order listing (<code>/internal/documentations?tab=10</code>).</li>
+              </ul>
+            </td>
+            <td><span class="chip blocked">Bug identified</span></td>
+            <td class="mono">2026-12-03</td>
+            <td>Placeholder text to be confirmed by BA.</td>
+          </tr>
         </tbody>
       </table>
     </div>
@@ -161,12 +176,13 @@
     <table class="table">
       <thead><tr><th style="width:120px">Date</th><th style="width:80px">Version</th><th>Change</th></tr></thead>
       <tbody>
+        <tr><td class="mono">2026-12-03</td><td class="mono">v2</td><td>Added DO-BUG-002 (DO Listing: "Min" placeholder on Pending PMDC / Despatched / Issued filters).</td></tr>
         <tr><td class="mono">2026-12-02</td><td class="mono">v1</td><td>Tracker created. Added DO-DBT-001 (Remaining Quantity logic) and DO-BUG-001 (IOL step pagination).</td></tr>
       </tbody>
     </table>
   </div>
 </main>
 
-<footer><span>Alchemy · Evergreen QA</span><span>Doubts &amp; Bugs Tracker</span><span>2026-12-02</span></footer>
+<footer><span>Alchemy · Evergreen QA</span><span>Doubts &amp; Bugs Tracker</span><span>2026-12-03</span></footer>
 </body>
 </html>
