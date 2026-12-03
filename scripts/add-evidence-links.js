@@ -92,7 +92,7 @@ function run(files) {
   return { total: total, missing: allMissing };
 }
 
-module.exports = { run: run, references: references, AUTOMATION_DIR: AUTOMATION_DIR };
+module.exports = { run: run, references: references, resolveRef: resolveRef, AUTOMATION_DIR: AUTOMATION_DIR };
 
 if (require.main === module) {
   const args = process.argv.slice(2);

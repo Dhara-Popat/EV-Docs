@@ -53,7 +53,8 @@ function updatedOf(file) {
   return new Date().toISOString().slice(0, 10);
 }
 
-// Add a GitHub link under every evidence screenshot first (idempotent).
+// Embed screenshots as compressed JPEGs, then add the private GitHub link under each one (both idempotent).
+require('./embed-evidence').run(walk(ROOT, []).sort());
 require('./add-evidence-links').run(walk(ROOT, []).sort());
 
 const docs = walk(ROOT, []).sort().map(function (rel) {
