@@ -35,6 +35,8 @@ function unesc(s) { return s.replace(/&amp;/g, '&').replace(/&#39;/g, "'").repla
 function resolveRef(reportRel, cap) {
   const src = unesc(cap.trim());
   if (/^(https?:|data:|\/)/i.test(src)) return null;
+  // Cross-module reports (e.g. the global bug report) give the full evergreen-automation path.
+  if (/^docs\/qa\//.test(src)) return path.posix.normalize(src);
   const m = reportRel.match(/^EV-Automation-Docs\/([^/]+)\//);
   if (!m || !MODULES[m[1]]) return null;
   return path.posix.normalize('docs/qa/' + MODULES[m[1]] + '/' + src);
