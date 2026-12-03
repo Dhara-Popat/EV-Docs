@@ -68,7 +68,7 @@
     </g>
   </svg>
   <span class="name">Evergreen QA · Doubts &amp; Bugs Tracker</span>
-  <span class="badge">v2</span>
+  <span class="badge">v3</span>
   <span class="date">Last updated 2026-12-03</span>
 </div>
 
@@ -77,8 +77,8 @@
   <p class="lede">A running record of QA questions and defects, grouped by module. Doubts stay doubts until they are clarified; nothing is listed as a bug unless it has been confirmed.</p>
 
   <div class="kpis">
-    <div class="kpi"><div class="num">3</div><div class="lbl">Total entries</div></div>
-    <div class="kpi"><div class="num">1</div><div class="lbl">Open doubts (pending clarification)</div></div>
+    <div class="kpi"><div class="num">5</div><div class="lbl">Total entries</div></div>
+    <div class="kpi"><div class="num">3</div><div class="lbl">Open doubts (pending clarification)</div></div>
     <div class="kpi"><div class="num">2</div><div class="lbl">Open bugs</div></div>
     <div class="kpi"><div class="num">0</div><div class="lbl">Resolved / closed</div></div>
   </div>
@@ -106,6 +106,39 @@
             </td>
             <td><span class="chip wip">Pending clarification</span></td>
             <td class="mono">2026-12-02</td>
+            <td>—</td>
+          </tr>
+          <tr>
+            <td class="id">DO-DBT-002</td>
+            <td>DO Listing · Doc. ID column sort</td>
+            <td>
+              <b>Doc. ID sort is a text sort on <code>delivery_order_no</code>, so legacy numbers sort out of place</b>
+              <ul>
+                <li>Descending: legacy numbers <code>DO/CQA/00002</code> and <code>DO/CQA/00001</code> appear above <code>DO/2627/02227</code>.</li>
+                <li>Ascending: <code>DO/2526/00024</code> comes first.</li>
+                <li>The order matches the database (plain text sort). The legacy numbers break the <code>DO/{FY}/NNNNN</code> numbering rule.</li>
+                <li>Doubt: is this order acceptable for legacy records, or should the sort put them in date / FY + sequence order?</li>
+              </ul>
+              <div class="note">Recorded as a doubt only. It is not a confirmed bug.</div>
+            </td>
+            <td><span class="chip wip">Pending clarification</span></td>
+            <td class="mono">2026-12-03</td>
+            <td>—</td>
+          </tr>
+          <tr>
+            <td class="id">DO-DBT-003</td>
+            <td>DO Listing · pagination</td>
+            <td>
+              <b>Page 3 and later can't be reached directly from page 1</b>
+              <ul>
+                <li>The pager shows only the current page ±1 plus the first and last page, so page 3 and later aren't offered from page 1.</li>
+                <li>There's no page-number input, so reaching page N means stepping through the pages one by one.</li>
+                <li>Doubt: is this pager design intended, or should there be a "jump to page" input or a wider page window?</li>
+              </ul>
+              <div class="note">Recorded as a doubt only. It is not a confirmed bug.</div>
+            </td>
+            <td><span class="chip wip">Pending clarification</span></td>
+            <td class="mono">2026-12-03</td>
             <td>—</td>
           </tr>
         </tbody>
@@ -176,6 +209,7 @@
     <table class="table">
       <thead><tr><th style="width:120px">Date</th><th style="width:80px">Version</th><th>Change</th></tr></thead>
       <tbody>
+        <tr><td class="mono">2026-12-03</td><td class="mono">v3</td><td>Added doubts DO-DBT-002 (Doc. ID text sort with legacy DO/CQA numbers) and DO-DBT-003 (pager window, no jump-to-page).</td></tr>
         <tr><td class="mono">2026-12-03</td><td class="mono">v2</td><td>Added DO-BUG-002 (DO Listing: "Min" placeholder on Pending PMDC / Despatched / Issued filters).</td></tr>
         <tr><td class="mono">2026-12-02</td><td class="mono">v1</td><td>Tracker created. Added DO-DBT-001 (Remaining Quantity logic) and DO-BUG-001 (IOL step pagination).</td></tr>
       </tbody>
