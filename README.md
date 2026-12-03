@@ -25,7 +25,8 @@ EV-Automation-Docs/
 
 1. Put the `.html` file in the folder that matches its Drive location, using the same file name. To update a
    document, overwrite the existing file. Never add a second copy under a new name.
-2. Run `node scripts/build-index.js`. It adds a GitHub link under every evidence screenshot
+2. Run `node scripts/build-index.js`. It embeds every screenshot in the report as a compressed JPEG
+   (`scripts/embed-evidence.js` + `scripts/compress-images.ps1`, 1100 px, quality 60; Windows PowerShell needed), adds a GitHub link under every evidence screenshot
    (`scripts/add-evidence-links.js`), pointing at the private evergreen-automation repo
    (`https://github.com/Dhara-Popat/evergreen-automation/blob/main/docs/qa/<module>/evidence/…`, collaborators only),
    and regenerates `index.html` and `LINKS.csv`. Commit and push the evidence images to evergreen-automation first: the
