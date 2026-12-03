@@ -68,7 +68,7 @@
     </g>
   </svg>
   <span class="name">Evergreen QA · Doubts &amp; Bugs Tracker</span>
-  <span class="badge">v3</span>
+  <span class="badge">v4</span>
   <span class="date">Last updated 2026-12-03</span>
 </div>
 
@@ -77,8 +77,8 @@
   <p class="lede">A running record of QA questions and defects, grouped by module. Doubts stay doubts until they are clarified; nothing is listed as a bug unless it has been confirmed.</p>
 
   <div class="kpis">
-    <div class="kpi"><div class="num">5</div><div class="lbl">Total entries</div></div>
-    <div class="kpi"><div class="num">3</div><div class="lbl">Open doubts (pending clarification)</div></div>
+    <div class="kpi"><div class="num">6</div><div class="lbl">Total entries</div></div>
+    <div class="kpi"><div class="num">4</div><div class="lbl">Open doubts (pending clarification)</div></div>
     <div class="kpi"><div class="num">2</div><div class="lbl">Open bugs</div></div>
     <div class="kpi"><div class="num">0</div><div class="lbl">Resolved / closed</div></div>
   </div>
@@ -136,6 +136,28 @@
                 <li>Doubt: is this pager design intended, or should there be a "jump to page" input or a wider page window?</li>
               </ul>
               <div class="note">Recorded as a doubt only. It is not a confirmed bug.</div>
+            </td>
+            <td><span class="chip wip">Pending clarification</span></td>
+            <td class="mono">2026-12-03</td>
+            <td>—</td>
+          </tr>
+          <tr>
+            <td class="id">DO-DBT-004</td>
+            <td>DO creation · DO number generation</td>
+            <td>
+              <b>DO numbers are re-used after a delete</b>
+              <ul>
+                <li><code>generateNextInspectionDeliveryOrderNo</code> (resolver, line 6111) takes the newest <b>non-deleted</b> DO with the FY prefix. Deleting the latest DO therefore hands its number to the next DO created.</li>
+                <li>DB pairs (deleted + live) sharing one number:
+                  <code>DO/2627/02218</code> (ids 2741 / 2742),
+                  <code>DO/2627/02219</code> (2743 / 2744),
+                  <code>DO/2627/02228</code> (2753 / 2754),
+                  <code>DO/2627/02229</code> (2755 / 2756),
+                  <code>DO/2627/02230</code> (2757 / 2758).</li>
+                <li>The listing shows only live rows, so no duplicate is visible there, but DO numbers aren't unique across history. This is a risk for audit trails and PDFs.</li>
+                <li>Doubt: is re-using the number of a deleted DO intended?</li>
+              </ul>
+              <div class="note">Recorded as a doubt only. It is not a confirmed bug, and no logic change has been made or requested.</div>
             </td>
             <td><span class="chip wip">Pending clarification</span></td>
             <td class="mono">2026-12-03</td>
@@ -209,6 +231,7 @@
     <table class="table">
       <thead><tr><th style="width:120px">Date</th><th style="width:80px">Version</th><th>Change</th></tr></thead>
       <tbody>
+        <tr><td class="mono">2026-12-03</td><td class="mono">v4</td><td>Added doubt DO-DBT-004 (DO numbers re-used after a delete).</td></tr>
         <tr><td class="mono">2026-12-03</td><td class="mono">v3</td><td>Added doubts DO-DBT-002 (Doc. ID text sort with legacy DO/CQA numbers) and DO-DBT-003 (pager window, no jump-to-page).</td></tr>
         <tr><td class="mono">2026-12-03</td><td class="mono">v2</td><td>Added DO-BUG-002 (DO Listing: "Min" placeholder on Pending PMDC / Despatched / Issued filters).</td></tr>
         <tr><td class="mono">2026-12-02</td><td class="mono">v1</td><td>Tracker created. Added DO-DBT-001 (Remaining Quantity logic) and DO-BUG-001 (IOL step pagination).</td></tr>
