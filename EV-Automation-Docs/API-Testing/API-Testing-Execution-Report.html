@@ -1,0 +1,184 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>API Testing — Execution Report (Cycle 1)</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Urbanist:wght@400;500;600;700&family=Inter:wght@300;400;500;600&family=Roboto+Mono:wght@600;700&display=swap');
+:root{--navy:#0e1728;--navy-soft:rgba(14,23,40,.60);--navy-muted:rgba(14,23,40,.38);--navy-faint:rgba(14,23,40,.06);--navy-border:rgba(14,23,40,.10);
+--coral:#f3645c;--amber:#f4ae28;--teal:#1bbc9b;--blue:#446cb3;--status-done:#1bbc9b;--status-wip:#f4ae28;--status-blocked:#f3645c;--status-review:#446cb3;
+--done-bg:rgba(27,188,155,.10);--wip-bg:rgba(244,174,40,.10);--blocked-bg:rgba(243,100,92,.10);--todo-bg:rgba(14,23,40,.05);--review-bg:rgba(68,108,179,.10);
+--bg:#f4f5f8;--surface:#fff;--topbar-bg:#0e1728;--font-h:'Urbanist',-apple-system,sans-serif;--font:'Inter',-apple-system,sans-serif;--font-mono:'Roboto Mono',monospace;--gap:24px;--radius:10px;--card-p:24px}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}html{font-size:15px}
+body{font-family:var(--font);background:var(--bg);color:var(--navy);min-height:100vh;-webkit-font-smoothing:antialiased;font-size:14px}
+.topbar{position:sticky;top:0;z-index:100;background:var(--topbar-bg);display:flex;align-items:center;justify-content:space-between;padding:0 var(--gap);height:60px;border-bottom:1px solid rgba(255,255,255,.07)}
+.topbar-left,.topbar-right{display:flex;align-items:center;gap:14px}.project-name{font-family:var(--font-h);font-size:16px;font-weight:600;color:#fff;letter-spacing:-.02em}
+.sprint-badge{font-family:var(--font-mono);font-size:11px;font-weight:600;background:rgba(255,255,255,.10);color:rgba(255,255,255,.75);padding:3px 10px;border-radius:20px;letter-spacing:.04em}
+.date-label{font-size:12px;color:rgba(255,255,255,.55)}.topnav a{font-size:12px;color:rgba(255,255,255,.7);text-decoration:none;padding:4px 8px;border-radius:6px}.topnav a.on,.topnav a:hover{background:rgba(255,255,255,.12);color:#fff}
+.dashboard{max-width:1440px;margin:0 auto;padding:var(--gap);display:flex;flex-direction:column;gap:var(--gap)}
+.section-label{font-family:var(--font-h);font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--coral);margin-bottom:12px}
+.page-title{font-family:var(--font-h);font-size:32px;font-weight:600;letter-spacing:-.03em}.page-sub{font-size:14px;color:var(--navy-soft);margin-top:6px;line-height:1.6}
+.kpi-row{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--gap)}.kpi-card{background:var(--surface);border-radius:var(--radius);padding:var(--card-p);border:1px solid var(--navy-border);border-top:3px solid var(--coral);display:flex;flex-direction:column;gap:8px}
+.kpi-card.am{border-top-color:var(--amber)}.kpi-card.tl{border-top-color:var(--teal)}.kpi-card.bl{border-top-color:var(--blue)}
+.kpi-val{font-family:var(--font-h);font-size:36px;font-weight:700;letter-spacing:-.04em;line-height:1}.kpi-lbl{font-size:14px;font-weight:500;color:var(--navy-soft)}.kpi-delta{font-size:12px;font-weight:600;color:var(--navy-soft)}
+.card{background:var(--surface);border-radius:var(--radius);border:1px solid var(--navy-border);padding:var(--card-p)}.card-title{font-family:var(--font-h);font-size:18px;font-weight:600;letter-spacing:-.02em;margin-bottom:16px}
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:var(--gap)}.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--gap)}
+.chip{display:inline-flex;align-items:center;gap:5px;padding:3px 10px;border-radius:20px;font-size:12px;font-weight:600;letter-spacing:.02em;white-space:nowrap}
+.chip::before{content:'';width:6px;height:6px;border-radius:50%;background:currentColor;opacity:.8}.chip.done{background:var(--done-bg);color:var(--status-done)}.chip.wip{background:var(--wip-bg);color:#b77b06}
+.chip.blocked{background:var(--blocked-bg);color:var(--status-blocked)}.chip.todo{background:var(--todo-bg);color:var(--navy-muted)}.chip.review{background:var(--review-bg);color:var(--status-review)}
+.progress-wrap{display:flex;flex-direction:column;gap:12px}.progress-meta{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:5px}.progress-name{font-size:14px;font-weight:500}
+.progress-pct{font-family:var(--font-mono);font-size:12px;font-weight:600;color:var(--navy-soft)}.progress-bar{height:6px;background:var(--navy-faint);border-radius:3px;overflow:hidden;display:flex}
+.progress-fill{height:100%;background:var(--coral)}.progress-fill.tl{background:var(--teal)}.progress-fill.am{background:var(--amber)}.progress-fill.bl{background:var(--blue)}
+.filters{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:16px}.filters label{font-size:12px;font-weight:600;color:var(--navy-soft);display:flex;flex-direction:column;gap:4px}
+.filters select,.filters input{font-family:var(--font);font-size:14px;padding:7px 10px;border:1px solid var(--navy-border);border-radius:8px;background:#fff;color:var(--navy);min-width:150px}
+.filters input{min-width:260px}.count-note{font-family:var(--font-mono);font-size:12px;color:var(--navy-soft);margin-left:auto}
+.table-wrap{overflow-x:auto}table.t{width:100%;border-collapse:collapse;font-size:14px}
+table.t th{font-family:var(--font-h);font-size:11px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--navy-muted);padding:8px 10px;text-align:left;border-bottom:2px solid var(--navy-faint);position:sticky;top:60px;background:#fff;cursor:pointer;white-space:nowrap}
+table.t td{padding:10px;border-bottom:1px solid var(--navy-faint);vertical-align:top;line-height:1.5}table.t tbody tr:nth-child(even) td{background:#fafbfc}table.t tbody tr:hover td{background:var(--navy-faint)}
+.mono,.task-id{font-family:var(--font-mono);font-size:12px;font-weight:600}.muted{color:var(--navy-soft)}.small{font-size:12px}.src{font-family:var(--font-mono);font-size:12px;color:var(--blue);word-break:break-all}
+details summary{cursor:pointer;color:var(--blue);font-size:13px;font-weight:500}ol.steps{padding-left:18px}ol.steps li{margin:2px 0}
+pre.err{white-space:pre-wrap;word-break:break-word;font-family:var(--font-mono);font-size:12px;background:#fff6f5;border-left:3px solid var(--coral);padding:10px;border-radius:6px;max-height:320px;overflow:auto;margin-top:6px}
+pre.log{white-space:pre-wrap;font-family:var(--font-mono);font-size:12px;background:var(--navy-faint);padding:10px;border-radius:6px;max-height:260px;overflow:auto}
+.bug{border-left:3px solid var(--coral)}.bug.Suspected{border-left-color:var(--amber)}.bug-head{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:10px}
+.kv{display:grid;grid-template-columns:180px 1fr;gap:6px 16px;font-size:14px}.kv dt{font-weight:600;color:var(--navy-soft)}.shot{max-width:100%;border:1px solid var(--navy-border);border-radius:8px;margin-top:8px}
+.blocker-item{display:flex;gap:12px;padding:12px;border-radius:8px;background:rgba(243,100,92,.05);border-left:3px solid var(--coral);margin-bottom:10px}
+.note{padding:12px 14px;border-radius:8px;background:var(--review-bg);font-size:14px;line-height:1.6}.warn{background:var(--wip-bg)}
+.dash-footer{border-top:1px solid var(--navy-border);padding:20px var(--gap);display:flex;align-items:center;justify-content:space-between;font-size:12px;color:var(--navy-muted)}
+.dash-footer-logo{display:flex;align-items:center;gap:8px;opacity:.7}a{color:var(--blue)}
+@media (max-width:900px){.kpi-row,.grid-2,.grid-3{grid-template-columns:1fr 1fr}}
+
+.stack{display:flex;flex-direction:column;gap:var(--gap)}ul.list{padding-left:18px;line-height:1.7}
+</style></head><body>
+<header class="topbar"><div class="topbar-left"><svg viewBox="0 0 20 20" fill="none" width="22" height="22" style="flex-shrink:0" aria-hidden="true">
+<defs><mask id="tm" style="mask-type:alpha" maskUnits="userSpaceOnUse" x="0" y="0" width="20" height="20"><path d="M10 0L20 20H0L10 0Z" fill="white"/></mask></defs>
+<g mask="url(#tm)"><path d="M10 0L20 20H0L10 0Z" fill="#D8D8D8"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M-7.45312 2.9248L24.4191 -2.76032L4.69667 10.4841L-7.45312 2.9248Z" fill="#F3645C"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M24.2153 -2.7075L21.7705 21.1798L4.77848 10.4186L24.2153 -2.7075Z" fill="#F9C55C"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M4.66783 10.3271L10.1759 13.7964L-0.674955 20.4146L4.66783 10.3271Z" fill="#1BBC9B"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M10.0982 13.7471L-0.617188 20.3794L20.0039 20.0062L10.0982 13.7471Z" fill="#446CB3"/></g></svg><span class="project-name">Evergreen ERP · API Testing</span><span class="sprint-badge">Cycle 1</span></div>
+<div class="topbar-right"><span class="date-label">Run 4 Dec 2026</span></div></header>
+<main class="dashboard">
+<div><div class="section-label">QA Execution Report</div><h1 class="page-title">API Testing — Execution Report (Cycle 1)</h1>
+<p class="page-sub">GraphQL API of the EV backend · Local environment (http://localhost:3000/graphql) · backend branch EPIC/EV-4315 · six-layer API testing standard (docs/qa/API-TESTING-STANDARD.md in evergreen-automation)</p></div>
+
+<div class="kpi-row">
+<div class="kpi-card"><div class="kpi-val">25</div><div class="kpi-lbl">Playwright API tests</div><div class="kpi-delta">0 skipped · 8.5 s</div></div>
+<div class="kpi-card tl"><div class="kpi-val">23</div><div class="kpi-lbl">Passed</div><div class="kpi-delta">92% pass rate</div></div>
+<div class="kpi-card am"><div class="kpi-val">2</div><div class="kpi-lbl">Failed</div><div class="kpi-delta">1 High-severity permission defect</div></div>
+<div class="kpi-card bl"><div class="kpi-val">0</div><div class="kpi-lbl">ZAP High alerts</div><div class="kpi-delta">2 Medium · 2 Low · 1 Info · k6 smoke passed</div></div>
+</div>
+
+<div class="grid-2">
+<div class="card"><div class="card-title">Verdict</div>
+<p>23 of 25 Playwright API tests passed. Functional, negative-input, schema/contract and token-handling checks all behave as expected, the k6 smoke run met every threshold and the ZAP passive scan found no High alerts.</p>
+<p style="margin-top:10px">The 2 failures are one defect: <strong><a href="#BUG-API-001">BUG-API-001</a></strong>, any logged-in user can call list and view queries without holding the matching permission (e.g. a user without salesorder:list reads sales orders, and a user without supplier:list reads a supplier by id). Severity High (Security).</p></div>
+<div class="card"><div class="card-title">Run details</div>
+<dl class="kv"><dt>Run date</dt><dd>4 Dec 2026</dd><dt>Environment</dt><dd>LOCAL · API http://localhost:3000/graphql</dd><dt>Backend branch</dt><dd>EPIC/EV-4315</dd>
+<dt>Layers 1–4</dt><dd>Playwright 1.65 API tests + zod 4 schemas</dd><dt>Layer 5</dt><dd>k6 2.4.0</dd><dt>Layer 6</dt><dd>OWASP ZAP 2.17.1</dd>
+<dt>Standard</dt><dd>docs/qa/API-TESTING-STANDARD.md (evergreen-automation)</dd></dl>
+<p class="note" style="margin-top:12px">Local environment only. No mutations, no Testing or Production access. k6 and ZAP sent read-only queries only.</p></div>
+</div>
+
+<div class="card"><div class="section-label">Overview</div><div class="card-title">Six test layers</div>
+<div class="table-wrap"><table class="t"><thead><tr><th>Layer</th><th>Type</th><th>Tool</th><th>Tests</th><th>Outcome</th><th>Result</th></tr></thead><tbody>
+<tr><td class="mono">1</td><td>Functional</td><td>Playwright API</td><td>4</td><td>4 passed</td><td><span class="chip done">Pass</span></td></tr>
+<tr><td class="mono">2</td><td>Negative</td><td>Playwright API</td><td>7</td><td>7 passed</td><td><span class="chip done">Pass</span></td></tr>
+<tr><td class="mono">3</td><td>Auth / Security</td><td>Playwright API</td><td>14</td><td>12 passed, 2 failed</td><td><span class="chip blocked">Fail</span></td></tr>
+<tr><td class="mono">4</td><td>Schema / Contract</td><td>zod 4 (inside the functional tests)</td><td>signin, getSalesOrders, getSuppliers</td><td>All schema assertions passed</td><td><span class="chip done">Pass</span></td></tr>
+<tr><td class="mono">5</td><td>Performance (smoke)</td><td>k6 2.4.0</td><td>1 smoke run</td><td>All thresholds passed</td><td><span class="chip done">Pass</span></td></tr>
+<tr><td class="mono">6</td><td>Security scan (passive)</td><td>OWASP ZAP 2.17.1</td><td>1 passive scan</td><td>0 High · 2 Medium · 2 Low · 1 Informational</td><td><span class="chip done">Pass</span></td></tr>
+</tbody></table></div></div>
+
+<div class="card"><div class="section-label">Layers 1–4 · Playwright API + zod</div><div class="card-title">Test results (25)</div>
+<div class="filters" data-filter-table="tests">
+<label>Layer<select data-key="layer"><option value="">All</option><option>Functional</option><option>Negative</option><option>Auth / Security</option></select></label>
+<label>Result<select data-key="result"><option value="">All</option><option>Pass</option><option>Fail</option></select></label>
+<label>Search<input type="search" placeholder="Search tests"></label><span class="count-note"></span></div>
+<div class="table-wrap"><table class="t" id="tests"><thead><tr><th>#</th><th>Layer</th><th>Test</th><th>Expected</th><th>Actual</th><th>Result</th></tr></thead><tbody>
+<tr data-layer="Functional" data-result="Pass"><td class="mono">1</td><td>Functional</td><td>GraphQL endpoint is reachable</td><td>The GraphQL endpoint answers.</td><td>Endpoint answered.</td><td><span class="chip done">Pass</span></td></tr>
+<tr data-layer="Functional" data-result="Pass"><td class="mono">2</td><td>Functional</td><td>signin returns a token for the test user</td><td>A JWT token and the user id / email are returned; response matches the zod schema.</td><td>Token and user returned; schema valid.</td><td><span class="chip done">Pass</span></td></tr>
+<tr data-layer="Functional" data-result="Pass"><td class="mono">3</td><td>Functional</td><td>getSalesOrders returns a page of orders</td><td>Success envelope with a page of orders; response matches the zod schema.</td><td>Success envelope returned; schema valid.</td><td><span class="chip done">Pass</span></td></tr>
+<tr data-layer="Functional" data-result="Pass"><td class="mono">4</td><td>Functional</td><td>getSuppliers returns suppliers with nested addresses, contacts and bank accounts</td><td>Suppliers returned; response matches the zod schema, including nested products.</td><td>Suppliers returned; schema valid.</td><td><span class="chip done">Pass</span></td></tr>
+<tr data-layer="Negative" data-result="Pass"><td class="mono">5</td><td>Negative</td><td>signin with a wrong password is refused without a token</td><td>Login refused; no token issued.</td><td>Refused; no token.</td><td><span class="chip done">Pass</span></td></tr>
+<tr data-layer="Negative" data-result="Pass"><td class="mono">6</td><td>Negative</td><td>signin gives the same answer for an unknown user and a wrong password (no user enumeration)</td><td>Both cases return the same message &quot;Invalid username/password&quot;.</td><td>Same message for both cases.</td><td><span class="chip done">Pass</span></td></tr>
+<tr data-layer="Negative" data-result="Pass"><td class="mono">7</td><td>Negative</td><td>signin with empty credentials is refused</td><td>Login refused.</td><td>Refused.</td><td><span class="chip done">Pass</span></td></tr>
+<tr data-layer="Negative" data-result="Pass"><td class="mono">8</td><td>Negative</td><td>signin with a missing required variable is refused by GraphQL validation</td><td>Refused by GraphQL validation (HTTP 400).</td><td>Refused with HTTP 400.</td><td><span class="chip done">Pass</span></td></tr>
+<tr data-layer="Negative" data-result="Pass"><td class="mono">9</td><td>Negative</td><td>signin with wrong variable types is refused by GraphQL validation</td><td>Refused by GraphQL validation.</td><td>Refused.</td><td><span class="chip done">Pass</span></td></tr>
+<tr data-layer="Negative" data-result="Pass"><td class="mono">10</td><td>Negative</td><td>A protected query with a wrong variable type is refused, not executed</td><td>Refused by validation; the query is not executed.</td><td>Refused; not executed.</td><td><span class="chip done">Pass</span></td></tr>
+<tr data-layer="Negative" data-result="Pass"><td class="mono">11</td><td>Negative</td><td>An unknown field is refused by GraphQL validation</td><td>Refused by GraphQL validation.</td><td>Refused.</td><td><span class="chip done">Pass</span></td></tr>
+<tr data-layer="Auth / Security" data-result="Pass"><td class="mono">12</td><td>Auth / Security</td><td>getSalesOrders without a token is rejected</td><td>Request rejected; no data.</td><td>Rejected.</td><td><span class="chip done">Pass</span></td></tr>
+<tr data-layer="Auth / Security" data-result="Pass"><td class="mono">13</td><td>Auth / Security</td><td>Protected query without a token is refused</td><td>Refused with &quot;Access denied!&quot;.</td><td>Refused with &quot;Access denied!&quot;.</td><td><span class="chip done">Pass</span></td></tr>
+<tr data-layer="Auth / Security" data-result="Pass"><td class="mono">14</td><td>Auth / Security</td><td>Protected query with a garbage token is refused</td><td>Refused (HTTP 401 &quot;Unauthorized&quot;).</td><td>HTTP 401 &quot;Unauthorized&quot;.</td><td><span class="chip done">Pass</span></td></tr>
+<tr data-layer="Auth / Security" data-result="Pass"><td class="mono">15</td><td>Auth / Security</td><td>Protected query with a tampered signature is refused</td><td>Refused.</td><td>Refused.</td><td><span class="chip done">Pass</span></td></tr>
+<tr data-layer="Auth / Security" data-result="Pass"><td class="mono">16</td><td>Auth / Security</td><td>Protected query with an unsigned (alg &quot;none&quot;) token is refused</td><td>Refused.</td><td>Refused.</td><td><span class="chip done">Pass</span></td></tr>
+<tr data-layer="Auth / Security" data-result="Pass"><td class="mono">17</td><td>Auth / Security</td><td>Protected query with a forged payload (re-used signature) is refused</td><td>Refused.</td><td>Refused.</td><td><span class="chip done">Pass</span></td></tr>
+<tr data-layer="Auth / Security" data-result="Pass"><td class="mono">18</td><td>Auth / Security</td><td>An aliased batch of a cheap field is handled without a server error</td><td>No server error.</td><td>Handled without a server error.</td><td><span class="chip done">Pass</span></td></tr>
+<tr data-layer="Auth / Security" data-result="Pass"><td class="mono">19</td><td>Auth / Security</td><td>An aliased batch of a protected list query is handled without a server error</td><td>No server error.</td><td>Handled without a server error.</td><td><span class="chip done">Pass</span></td></tr>
+<tr data-layer="Auth / Security" data-result="Pass"><td class="mono">20</td><td>Auth / Security</td><td>A very deep query is handled without a server error</td><td>No server error.</td><td>Handled without a server error.</td><td><span class="chip done">Pass</span></td></tr>
+<tr data-layer="Auth / Security" data-result="Pass"><td class="mono">21</td><td>Auth / Security</td><td>A malformed request body is refused without a server error</td><td>Refused; no server error.</td><td>Refused; no server error.</td><td><span class="chip done">Pass</span></td></tr>
+<tr data-layer="Auth / Security" data-result="Pass"><td class="mono">22</td><td>Auth / Security</td><td>A valid token still works after the abuse checks (sanity)</td><td>Authorised query still succeeds.</td><td>Query succeeded.</td><td><span class="chip done">Pass</span></td></tr>
+<tr data-layer="Auth / Security" data-result="Pass"><td class="mono">23</td><td>Auth / Security</td><td>GraphQL hardening check (recorded separately)</td><td>Check completes.</td><td>Completed.</td><td><span class="chip done">Pass</span></td></tr>
+<tr data-layer="Auth / Security" data-result="Fail"><td class="mono">24</td><td>Auth / Security</td><td>A user without salesorder:list is refused getSalesOrders (403-equivalent)</td><td>Access denied; no data returned.</td><td>HTTP 200, status success, message &quot;Sales Order detail has been retrieve successfully&quot;, rows returned (same as admin).</td><td><span class="chip blocked">Fail</span></td></tr>
+<tr data-layer="Auth / Security" data-result="Fail"><td class="mono">25</td><td>Auth / Security</td><td>A user without supplier:list cannot read a supplier the admin can see by id (IDOR-style)</td><td>Request refused.</td><td>HTTP 200, status success, message &quot;Supplier detail has been retrieve successfully&quot;, the supplier record returned.</td><td><span class="chip blocked">Fail</span></td></tr>
+</tbody></table></div>
+<p class="muted" style="margin-top:12px">Schema / contract (layer 4): zod schemas are asserted inside the functional tests for signin, getSalesOrders and getSuppliers; all passed.</p></div>
+
+<div class="grid-2">
+<div class="card"><div class="section-label">Layer 5 · k6 2.4.0</div><div class="card-title">Performance smoke <span class="chip done">Pass</span></div>
+<dl class="kv"><dt>Virtual users / duration</dt><dd>1 VU · 30 s</dd><dt>Workload</dt><dd>Read-only listing queries</dd><dt>Requests / iterations</dt><dd>31 requests · 15 iterations · ~0.99 req/s</dd><dt>http_req_duration</dt><dd>avg 529.72 ms · p95 1088.05 ms · max 1296.43 ms</dd><dt>Failed requests</dt><dd>0%</dd><dt>Checks</dt><dd>100%</dd></dl>
+<div class="table-wrap" style="margin-top:16px"><table class="t"><thead><tr><th>Threshold</th><th>Measured</th><th>Result</th></tr></thead><tbody>
+<tr><td class="mono">http_req_failed &lt; 1%</td><td>0%</td><td><span class="chip done">Pass</span></td></tr>
+<tr><td class="mono">p95 &lt; 2000 ms</td><td>1088.05 ms</td><td><span class="chip done">Pass</span></td></tr>
+<tr><td class="mono">checks &gt; 99%</td><td>100%</td><td><span class="chip done">Pass</span></td></tr>
+</tbody></table></div></div>
+<div class="card"><div class="section-label">Layer 6 · OWASP ZAP 2.17.1</div><div class="card-title">Passive security scan <span class="chip done">Pass</span></div>
+<p>Schema imported via introspection, 2 read-only listing queries, passive rules only, no mutations. Pass criterion: 0 High alerts.</p>
+<div class="table-wrap" style="margin-top:16px"><table class="t"><thead><tr><th>Risk</th><th>Alert</th><th>Instances</th></tr></thead><tbody>
+<tr><td><span class="chip wip">Medium</span></td><td>Content Security Policy (CSP) Header Not Set</td><td class="mono">1</td></tr>
+<tr><td><span class="chip wip">Medium</span></td><td>Cross-Domain Misconfiguration (Access-Control-Allow-Origin: *)</td><td class="mono">3</td></tr>
+<tr><td><span class="chip todo">Low</span></td><td>Server Leaks Information via X-Powered-By</td><td class="mono">3</td></tr>
+<tr><td><span class="chip todo">Low</span></td><td>X-Content-Type-Options Header Missing</td><td class="mono">3</td></tr>
+<tr><td><span class="chip review">Informational</span></td><td>GraphQL Server Implementation Identified</td><td class="mono">1</td></tr>
+</tbody></table></div></div>
+</div>
+
+<div><div class="section-label">Defects &amp; recommendations</div><h2 class="card-title">Defects (1) and recommendations (2)</h2><div class="stack">
+<div class="card bug" id="BUG-API-001">
+<div class="bug-head"><span class="task-id">BUG-API-001</span><span class="chip blocked">High</span><span class="chip review">Security</span></div>
+<div class="card-title">Permission check is skipped for list and view queries: any logged-in user can read data without the permission</div>
+<dl class="kv"><dt>Environment</dt><dd>Local · http://localhost:3000/graphql · backend branch EPIC/EV-4315</dd>
+<dt>Test user</dt><dd>A local non-admin QA user holding only technicalquotation:list / technicalquotation:view (no salesorder:list, no supplier:list).</dd>
+<dt>Failed tests</dt><dd><ul class="list"><li>A user without salesorder:list is refused getSalesOrders (403-equivalent)</li><li>A user without supplier:list cannot read a supplier the admin can see by id (IDOR-style)</li></ul></dd>
+<dt>Expected</dt><dd>Access denied and no data returned for both queries.</dd>
+<dt>Actual</dt><dd><ul class="list"><li>getSalesOrders: HTTP 200, status success, message "Sales Order detail has been retrieve successfully", rows returned (same as for the admin).</li><li>Supplier by id: HTTP 200, status success, message "Supplier detail has been retrieve successfully", the supplier record returned.</li></ul></dd>
+<dt>Root cause</dt><dd>evergreen_backend <span class="mono">src/middlewares/auth-checker.ts</span> lines 24–26 return true for any logged-in user when the permission method is "list" or "view", before the permission lookup runs.</dd>
+<dt>Recommendation</dt><dd>Remove the early return so list and view queries go through the same permission lookup as other methods; re-run the permission tests to confirm.</dd></dl></div>
+<div class="card bug Suspected">
+<div class="bug-head"><span class="task-id">REC-API-001</span><span class="chip wip">Medium</span><span class="chip review">ZAP</span></div>
+<div class="card-title">Content Security Policy (CSP) header not set</div>
+<p>ZAP passive rule, 1 instance. Recommendation for the backend team: send a Content-Security-Policy header on API responses.</p></div>
+<div class="card bug Suspected">
+<div class="bug-head"><span class="task-id">REC-API-002</span><span class="chip wip">Medium</span><span class="chip review">ZAP</span></div>
+<div class="card-title">Cross-domain misconfiguration: Access-Control-Allow-Origin: *</div>
+<p>ZAP passive rule, 3 instances. Recommendation for the backend team: restrict CORS to the known front-end origins instead of the wildcard.</p></div>
+</div></div>
+
+</main>
+<footer class="dash-footer"><div class="dash-footer-logo"><svg viewBox="0 0 20 20" fill="none" width="16" height="16" style="flex-shrink:0" aria-hidden="true">
+<defs><mask id="tfm" style="mask-type:alpha" maskUnits="userSpaceOnUse" x="0" y="0" width="20" height="20"><path d="M10 0L20 20H0L10 0Z" fill="white"/></mask></defs>
+<g mask="url(#tfm)"><path d="M10 0L20 20H0L10 0Z" fill="#D8D8D8"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M-7.45312 2.9248L24.4191 -2.76032L4.69667 10.4841L-7.45312 2.9248Z" fill="#F3645C"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M24.2153 -2.7075L21.7705 21.1798L4.77848 10.4186L24.2153 -2.7075Z" fill="#F9C55C"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M4.66783 10.3271L10.1759 13.7964L-0.674955 20.4146L4.66783 10.3271Z" fill="#1BBC9B"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M10.0982 13.7471L-0.617188 20.3794L20.0039 20.0062L10.0982 13.7471Z" fill="#446CB3"/></g></svg><span>Alchemy Technologies</span></div>
+<span>Prepared by Alchemy Technologies QA · 4 Dec 2026 · Confidential</span></footer>
+<script>
+document.querySelectorAll('[data-filter-table]').forEach(function(box){
+  var table=document.getElementById(box.getAttribute('data-filter-table'));if(!table)return;
+  var rows=[].slice.call(table.tBodies[0].rows);var note=box.querySelector('.count-note');
+  function apply(){var sel={};box.querySelectorAll('select[data-key]').forEach(function(s){if(s.value)sel[s.getAttribute('data-key')]=s.value});
+    var q=(box.querySelector('input[type=search]')||{}).value;q=(q||'').toLowerCase();var shown=0;
+    rows.forEach(function(r){var ok=Object.keys(sel).every(function(k){return (r.getAttribute('data-'+k)||'')===sel[k]})&&(!q||r.textContent.toLowerCase().indexOf(q)>=0);
+      r.style.display=ok?'':'none';if(ok)shown++});if(note)note.textContent=shown+' of '+rows.length+' shown'}
+  box.querySelectorAll('select,input').forEach(function(el){el.addEventListener('input',apply)});apply();
+  [].slice.call(table.tHead.rows[0].cells).forEach(function(th,i){var asc=true;th.title='Sort';th.addEventListener('click',function(){
+    rows.sort(function(a,b){var x=a.cells[i].innerText.trim(),y=b.cells[i].innerText.trim();var c=x.localeCompare(y,undefined,{numeric:true});return asc?c:-c});
+    asc=!asc;rows.forEach(function(r){table.tBodies[0].appendChild(r)})})});
+});</script></body></html>
