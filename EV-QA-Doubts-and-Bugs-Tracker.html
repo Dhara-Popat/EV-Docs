@@ -68,8 +68,8 @@
     </g>
   </svg>
   <span class="name">Evergreen QA · Doubts &amp; Bugs Tracker</span>
-  <span class="badge">v4</span>
-  <span class="date">Last updated 2026-12-03</span>
+  <span class="badge">v5</span>
+  <span class="date">Last updated 2026-12-04</span>
 </div>
 
 <main>
@@ -77,9 +77,9 @@
   <p class="lede">A running record of QA questions and defects, grouped by module. Doubts stay doubts until they are clarified; nothing is listed as a bug unless it has been confirmed.</p>
 
   <div class="kpis">
-    <div class="kpi"><div class="num">6</div><div class="lbl">Total entries</div></div>
+    <div class="kpi"><div class="num">7</div><div class="lbl">Total entries</div></div>
     <div class="kpi"><div class="num">4</div><div class="lbl">Open doubts (pending clarification)</div></div>
-    <div class="kpi"><div class="num">2</div><div class="lbl">Open bugs</div></div>
+    <div class="kpi"><div class="num">3</div><div class="lbl">Open bugs</div></div>
     <div class="kpi"><div class="num">0</div><div class="lbl">Resolved / closed</div></div>
   </div>
 
@@ -205,6 +205,38 @@
     </div>
   </section>
 
+  <!-- ================= MODULE: Quotation ================= -->
+  <section id="module-qt">
+    <div class="module-head"><h2>Quotation (QT)</h2><span class="tag">QT</span></div>
+
+    <div class="card">
+      <h3><span class="dot" style="background:var(--coral)"></span>Identified bugs</h3>
+      <table class="table">
+        <thead><tr><th style="width:110px">Ref ID</th><th style="width:150px">Area</th><th>Description</th><th style="width:150px">Status</th><th style="width:100px">Raised</th><th style="width:180px">Resolution / notes</th></tr></thead>
+        <tbody>
+          <tr>
+            <td class="id">QT-BUG-001</td>
+            <td>Old ERP (EV-Frontend) · Technical Quotation · Quantity Tolerance</td>
+            <td>
+              <b>Quantity Tolerance option <code>-1 / + 0</code> has an extra space, so the backend tolerance formula doesn't recognise it</b>
+              <ul>
+                <li><b>Frontend:</b> the Technical Quotation dropdown list <code>QTY_TOLERANCE</code> (<code>app/api/dropDown.js</code>, line 29) offers <code>-1 / + 0</code>, with a space between <code>+</code> and <code>0</code>. The Sales Order list <code>QUANTITY_TOLERANCE</code> (line 32) correctly has <code>-1 / +0</code>.</li>
+                <li><b>Backend:</b> <code>qty-with-tolerance.ts</code> (line 111) matches only <code>"-1 / +0"</code>. The value is only trimmed at the ends, so <code>-1 / + 0</code> matches no rule and falls through to min = max = Qty.</li>
+                <li><b>Expected:</b> <code>-1 / +0</code> gives a shortfall range, for example Qty 100 m with DRL 8-12 allows 89 – 100 m.</li>
+                <li><b>Actual (from the code):</b> with <code>-1 / + 0</code> no tolerance is applied, so only exactly 100 m is allowed. MRIR / DO caps based on it would then allow no tolerance.</li>
+                <li>The backend formula runs on Sales Order, Purchase Order, Supplier Offer and Stock Inspection Offer, not on the Quotation itself. The defect has an effect only where a Quotation's <code>-1 / + 0</code> value is carried into one of those records.</li>
+              </ul>
+              <div class="note">Found by code reading (tolerance rules item TOL-O6). Not yet reproduced in the app, and whether the Quotation value is carried into a Sales Order / Purchase Order has not been checked.</div>
+            </td>
+            <td><span class="chip blocked">Bug identified</span></td>
+            <td class="mono">2026-12-04</td>
+            <td>To be confirmed by executing the flow in the Old ERP.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
   <!-- New modules are added below as their own <section>, each with Doubts and Bugs cards. -->
 
   <div class="card">
@@ -231,6 +263,7 @@
     <table class="table">
       <thead><tr><th style="width:120px">Date</th><th style="width:80px">Version</th><th>Change</th></tr></thead>
       <tbody>
+        <tr><td class="mono">2026-12-04</td><td class="mono">v5</td><td>Added the Quotation module and QT-BUG-001 (Old ERP Technical Quotation: "-1 / + 0" quantity tolerance option has an extra space, so the backend formula applies no tolerance).</td></tr>
         <tr><td class="mono">2026-12-03</td><td class="mono">v4</td><td>Added doubt DO-DBT-004 (DO numbers re-used after a delete).</td></tr>
         <tr><td class="mono">2026-12-03</td><td class="mono">v3</td><td>Added doubts DO-DBT-002 (Doc. ID text sort with legacy DO/CQA numbers) and DO-DBT-003 (pager window, no jump-to-page).</td></tr>
         <tr><td class="mono">2026-12-03</td><td class="mono">v2</td><td>Added DO-BUG-002 (DO Listing: "Min" placeholder on Pending PMDC / Despatched / Issued filters).</td></tr>
@@ -240,6 +273,6 @@
   </div>
 </main>
 
-<footer><span>Alchemy · Evergreen QA</span><span>Doubts &amp; Bugs Tracker</span><span>2026-12-03</span></footer>
+<footer><span>Alchemy · Evergreen QA</span><span>Doubts &amp; Bugs Tracker</span><span>2026-12-04</span></footer>
 </body>
 </html>
