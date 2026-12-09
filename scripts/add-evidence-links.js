@@ -20,7 +20,7 @@ const ROOT = path.resolve(__dirname, '..');
 const AUTOMATION_DIR = process.env.EV_AUTOMATION_DIR || 'd:/EV/evergreen-automation';
 const BLOB = 'https://github.com/Dhara-Popat/evergreen-automation/blob/main/';
 // EV-Docs module folder -> evergreen-automation docs/qa folder. Add new modules here.
-const MODULES = { DO: 'delivery-order', Quotation: 'quotation' };
+const MODULES = { DO: 'delivery-order', Quotation: 'quotation', Documentations: 'documentations' };
 
 const CSS_MARK = '/* ev-evidence-link */';
 const CSS = CSS_MARK + '.ev-link{display:block;margin-top:2px;font-family:Arial,Helvetica,sans-serif;font-size:12px;' +
@@ -37,7 +37,7 @@ function resolveRef(reportRel, cap) {
   if (/^(https?:|data:|\/)/i.test(src)) return null;
   // Cross-module reports (e.g. the global bug report) give the full evergreen-automation path.
   if (/^docs\/qa\//.test(src)) return path.posix.normalize(src);
-  const m = reportRel.match(/^EV-Automation-Docs\/([^/]+)\//);
+  const m = reportRel.match(/^(?:EV-Automation-Docs|EV-Automation-New-Process-Docs)\/([^/]+)\//);
   if (!m || !MODULES[m[1]]) return null;
   return path.posix.normalize('docs/qa/' + MODULES[m[1]] + '/' + src);
 }
