@@ -1,0 +1,144 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EV QA Testing Flow (Version 1)</title><style>
+@import url('https://fonts.googleapis.com/css2?family=Urbanist:wght@400;500;600;700&family=Inter:wght@300;400;500;600&family=Roboto+Mono:wght@600;700&display=swap');
+:root{--navy:#0e1728;--navy-soft:rgba(14,23,40,.60);--navy-muted:rgba(14,23,40,.38);--navy-faint:rgba(14,23,40,.06);--navy-border:rgba(14,23,40,.10);
+--coral:#f3645c;--amber:#f4ae28;--teal:#1bbc9b;--blue:#446cb3;--status-done:#1bbc9b;--status-wip:#f4ae28;--status-blocked:#f3645c;--status-review:#446cb3;
+--done-bg:rgba(27,188,155,.10);--wip-bg:rgba(244,174,40,.10);--blocked-bg:rgba(243,100,92,.10);--todo-bg:rgba(14,23,40,.05);--review-bg:rgba(68,108,179,.10);
+--bg:#f4f5f8;--surface:#fff;--topbar-bg:#0e1728;--font-h:'Urbanist',-apple-system,sans-serif;--font:'Inter',-apple-system,sans-serif;--font-mono:'Roboto Mono',monospace;--gap:24px;--radius:10px;--card-p:24px}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}html{font-size:15px}
+body{font-family:var(--font);background:var(--bg);color:var(--navy);min-height:100vh;-webkit-font-smoothing:antialiased;font-size:14px}
+.topbar{position:sticky;top:0;z-index:100;background:var(--topbar-bg);display:flex;align-items:center;justify-content:space-between;padding:0 var(--gap);height:60px;border-bottom:1px solid rgba(255,255,255,.07)}
+.topbar-left,.topbar-right{display:flex;align-items:center;gap:14px}.project-name{font-family:var(--font-h);font-size:16px;font-weight:600;color:#fff;letter-spacing:-.02em}
+.sprint-badge{font-family:var(--font-mono);font-size:11px;font-weight:600;background:rgba(255,255,255,.10);color:rgba(255,255,255,.75);padding:3px 10px;border-radius:20px;letter-spacing:.04em}
+.date-label{font-size:12px;color:rgba(255,255,255,.55)}.topnav a{font-size:12px;color:rgba(255,255,255,.7);text-decoration:none;padding:4px 8px;border-radius:6px}.topnav a.on,.topnav a:hover{background:rgba(255,255,255,.12);color:#fff}
+.dashboard{max-width:1440px;margin:0 auto;padding:var(--gap);display:flex;flex-direction:column;gap:var(--gap)}
+.section-label{font-family:var(--font-h);font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--coral);margin-bottom:12px}
+.page-title{font-family:var(--font-h);font-size:32px;font-weight:600;letter-spacing:-.03em}.page-sub{font-size:14px;color:var(--navy-soft);margin-top:6px;line-height:1.6}
+.kpi-row{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--gap)}.kpi-card{background:var(--surface);border-radius:var(--radius);padding:var(--card-p);border:1px solid var(--navy-border);border-top:3px solid var(--coral);display:flex;flex-direction:column;gap:8px}
+.kpi-card.am{border-top-color:var(--amber)}.kpi-card.tl{border-top-color:var(--teal)}.kpi-card.bl{border-top-color:var(--blue)}
+.kpi-val{font-family:var(--font-h);font-size:36px;font-weight:700;letter-spacing:-.04em;line-height:1}.kpi-lbl{font-size:14px;font-weight:500;color:var(--navy-soft)}.kpi-delta{font-size:12px;font-weight:600;color:var(--navy-soft)}
+.card{background:var(--surface);border-radius:var(--radius);border:1px solid var(--navy-border);padding:var(--card-p)}.card-title{font-family:var(--font-h);font-size:18px;font-weight:600;letter-spacing:-.02em;margin-bottom:16px}
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:var(--gap)}.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--gap)}
+.chip{display:inline-flex;align-items:center;gap:5px;padding:3px 10px;border-radius:20px;font-size:12px;font-weight:600;letter-spacing:.02em;white-space:nowrap}
+.chip::before{content:'';width:6px;height:6px;border-radius:50%;background:currentColor;opacity:.8}.chip.done{background:var(--done-bg);color:var(--status-done)}.chip.wip{background:var(--wip-bg);color:#b77b06}
+.chip.blocked{background:var(--blocked-bg);color:var(--status-blocked)}.chip.todo{background:var(--todo-bg);color:var(--navy-muted)}.chip.review{background:var(--review-bg);color:var(--status-review)}
+.progress-wrap{display:flex;flex-direction:column;gap:12px}.progress-meta{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:5px}.progress-name{font-size:14px;font-weight:500}
+.progress-pct{font-family:var(--font-mono);font-size:12px;font-weight:600;color:var(--navy-soft)}.progress-bar{height:6px;background:var(--navy-faint);border-radius:3px;overflow:hidden;display:flex}
+.progress-fill{height:100%;background:var(--coral)}.progress-fill.tl{background:var(--teal)}.progress-fill.am{background:var(--amber)}.progress-fill.bl{background:var(--blue)}
+.filters{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:16px}.filters label{font-size:12px;font-weight:600;color:var(--navy-soft);display:flex;flex-direction:column;gap:4px}
+.filters select,.filters input{font-family:var(--font);font-size:14px;padding:7px 10px;border:1px solid var(--navy-border);border-radius:8px;background:#fff;color:var(--navy);min-width:150px}
+.filters input{min-width:260px}.count-note{font-family:var(--font-mono);font-size:12px;color:var(--navy-soft);margin-left:auto}
+.table-wrap{overflow-x:auto}table.t{width:100%;border-collapse:collapse;font-size:14px}
+table.t th{font-family:var(--font-h);font-size:11px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--navy-muted);padding:8px 10px;text-align:left;border-bottom:2px solid var(--navy-faint);position:sticky;top:60px;background:#fff;cursor:pointer;white-space:nowrap}
+table.t td{padding:10px;border-bottom:1px solid var(--navy-faint);vertical-align:top;line-height:1.5}table.t tbody tr:nth-child(even) td{background:#fafbfc}table.t tbody tr:hover td{background:var(--navy-faint)}
+.mono,.task-id{font-family:var(--font-mono);font-size:12px;font-weight:600}.muted{color:var(--navy-soft)}.small{font-size:12px}.src{font-family:var(--font-mono);font-size:12px;color:var(--blue);word-break:break-all}
+details summary{cursor:pointer;color:var(--blue);font-size:13px;font-weight:500}ol.steps{padding-left:18px}ol.steps li{margin:2px 0}
+pre.err{white-space:pre-wrap;word-break:break-word;font-family:var(--font-mono);font-size:12px;background:#fff6f5;border-left:3px solid var(--coral);padding:10px;border-radius:6px;max-height:320px;overflow:auto;margin-top:6px}
+pre.log{white-space:pre-wrap;font-family:var(--font-mono);font-size:12px;background:var(--navy-faint);padding:10px;border-radius:6px;max-height:260px;overflow:auto}
+.bug{border-left:3px solid var(--coral)}.bug.Suspected{border-left-color:var(--amber)}.bug-head{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:10px}
+.kv{display:grid;grid-template-columns:180px 1fr;gap:6px 16px;font-size:14px}.kv dt{font-weight:600;color:var(--navy-soft)}.shot{max-width:100%;border:1px solid var(--navy-border);border-radius:8px;margin-top:8px}
+.blocker-item{display:flex;gap:12px;padding:12px;border-radius:8px;background:rgba(243,100,92,.05);border-left:3px solid var(--coral);margin-bottom:10px}
+.note{padding:12px 14px;border-radius:8px;background:var(--review-bg);font-size:14px;line-height:1.6}.warn{background:var(--wip-bg)}
+.dash-footer{border-top:1px solid var(--navy-border);padding:20px var(--gap);display:flex;align-items:center;justify-content:space-between;font-size:12px;color:var(--navy-muted)}
+.dash-footer-logo{display:flex;align-items:center;gap:8px;opacity:.7}a{color:var(--blue)}
+@media (max-width:900px){.kpi-row,.grid-2,.grid-3{grid-template-columns:1fr 1fr}}
+
+.lead{font-size:14px;color:var(--navy-soft);line-height:1.6;max-width:80ch}
+.key{display:flex;flex-wrap:wrap;gap:24px;font-size:14px}.key div{display:flex;gap:10px;align-items:center}
+.sw{width:28px;height:16px;border-radius:4px;border:1.5px solid var(--navy);background:#fff;flex:none}
+.sw.a{border-color:var(--coral);background:rgba(243,100,92,.12);border-width:2.5px}.sw.d{transform:rotate(45deg);width:14px;height:14px;margin:0 7px;border-radius:2px}
+figure{margin:0}figure svg{display:block;width:100%;height:auto;max-width:800px;margin:0 auto}
+figcaption{font-size:14px;color:var(--navy-soft);margin:12px auto 0;max-width:800px;line-height:1.6}
+svg .bx{fill:#fff;stroke:var(--navy);stroke-width:1.5}svg .hl{fill:rgba(243,100,92,.12);stroke:var(--coral);stroke-width:2.5}svg .pl{fill:var(--navy)}
+svg .ft{fill:var(--navy);font:600 15px Urbanist,Inter,sans-serif}svg .ft.pt{fill:#fff}svg .fs{fill:rgba(14,23,40,.6);font:13px Inter,sans-serif}
+svg .lb{fill:var(--navy);font:600 12px Inter,sans-serif}svg .ph{fill:rgba(14,23,40,.6);font:600 12px Urbanist,Inter,sans-serif;letter-spacing:.04em;text-transform:uppercase}
+svg .br{stroke:var(--navy-border);stroke-width:2}svg .ln{stroke:var(--navy);stroke-width:1.5;fill:none}
+table.t th{position:static;cursor:default}table.t td:first-child{font-weight:600;width:17%}table.t tr.hot td:first-child{box-shadow:inset 4px 0 0 var(--coral)}
+.rules{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}.rule{border:1px solid var(--navy-border);border-top:3px solid var(--coral);border-radius:var(--radius);padding:16px}
+.rule-h{font-family:var(--font-h);font-weight:600;font-size:16px;margin-bottom:6px}.rule p{font-size:14px;color:var(--navy-soft);line-height:1.5}
+@media (max-width:900px){.rules{grid-template-columns:1fr 1fr}}
+@media print{.topbar{position:static}.card{break-inside:avoid}}
+</style></head><body>
+<header class="topbar"><div class="topbar-left"><svg viewBox="0 0 20 20" fill="none" width="22" height="22" style="flex-shrink:0" aria-hidden="true">
+<defs><mask id="tm" style="mask-type:alpha" maskUnits="userSpaceOnUse" x="0" y="0" width="20" height="20"><path d="M10 0L20 20H0L10 0Z" fill="white"/></mask></defs>
+<g mask="url(#tm)"><path d="M10 0L20 20H0L10 0Z" fill="#D8D8D8"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M-7.45312 2.9248L24.4191 -2.76032L4.69667 10.4841L-7.45312 2.9248Z" fill="#F3645C"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M24.2153 -2.7075L21.7705 21.1798L4.77848 10.4186L24.2153 -2.7075Z" fill="#F9C55C"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M4.66783 10.3271L10.1759 13.7964L-0.674955 20.4146L4.66783 10.3271Z" fill="#1BBC9B"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M10.0982 13.7471L-0.617188 20.3794L20.0039 20.0062L10.0982 13.7471Z" fill="#446CB3"/></g></svg><span class="project-name">Evergreen ERP · QA</span><span class="sprint-badge">TESTING FLOW</span><span class="sprint-badge">VERSION 1</span></div>
+<div class="topbar-right"><span class="date-label">Updated 9 Dec 2026</span></div></header>
+<main class="dashboard">
+<div><div class="section-label">QA process</div><h1 class="page-title">Test cases first, scripts second</h1>
+<p class="page-sub">How a module moves through EV QA automation: analyse the page, write and review the test cases, turn them into Playwright scripts, run the scripts on the local stack, sort every failure, then record, publish and manually verify the results.</p><p class="page-sub" id="version"><strong>Version 1</strong> · 9 Dec 2026 · first version. Earlier versions stay unchanged in the <span class="mono">versions/</span> folder.</p></div>
+
+<section class="card"><div class="key">
+<div><span class="sw"></span>Step in the flow</div><div><span class="sw d"></span>Decision point</div></div>
+</section>
+
+<section class="card"><div class="section-label">Flowchart</div><h2 class="card-title">From request to report</h2>
+<figure><svg viewBox="0 0 800 1820" role="img" aria-label="QA flow: page request, analyse and set up, capture page design, generate test cases using new process, if an old-process sheet exists generate and review a difference sheet, otherwise review the full new sheet, if the review is not OK update the sheet generated with the new process, write Playwright scripts, code review, explain module chain, create data via API with a research fallback, prepare test data, run scripts, triage failures into script fixes or bugs, record results, publish report, manually verify bugs, next cycle.">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#0e1728"/></marker></defs>
+<g><line class="br" x1="110" y1="100" x2="110" y2="250"/><text class="ph" x="100" y="175" text-anchor="end">Plan</text><line class="br" x1="110" y1="690" x2="110" y2="840"/><text class="ph" x="100" y="765" text-anchor="end">Scripts</text><line class="br" x1="110" y1="870" x2="110" y2="1230"/><text class="ph" x="100" y="1050" text-anchor="end">Test data</text><line class="br" x1="110" y1="1260" x2="110" y2="1430"/><text class="ph" x="100" y="1345" text-anchor="end">Execute</text><line class="br" x1="110" y1="1480" x2="110" y2="1720"/><text class="ph" x="100" y="1600" text-anchor="end">Report</text></g>
+<rect class="pl" x="270" y="20" width="260" height="44" rx="22"/><text class="ft pt" x="400" y="47" text-anchor="middle">Page request</text>
+<rect class="bx" x="230" y="100" width="340" height="60" rx="8"/><text class="ft" x="400" y="125" text-anchor="middle">Analyse and set up</text><text class="fs" x="400" y="145" text-anchor="middle">business rules · Tester Comments · local stack</text>
+<rect class="bx" x="230" y="190" width="340" height="60" rx="8"/><text class="ft" x="400" y="215" text-anchor="middle">Capture page design</text><text class="fs" x="400" y="235" text-anchor="middle">first time per page · Playwright MCP</text>
+
+
+<rect class="bx" x="230" y="690" width="340" height="60" rx="8"/><text class="ft" x="400" y="715" text-anchor="middle">Write Playwright scripts</text><text class="fs" x="400" y="735" text-anchor="middle">reuse page objects and helpers</text>
+<rect class="bx" x="230" y="780" width="340" height="60" rx="8"/><text class="ft" x="400" y="805" text-anchor="middle">Review the scripts</text><text class="fs" x="400" y="825" text-anchor="middle">project standards · typecheck</text>
+<rect class="bx" x="230" y="870" width="340" height="60" rx="8"/><text class="ft" x="400" y="895" text-anchor="middle">Explain module chain</text><text class="fs" x="400" y="915" text-anchor="middle">module-wise data dependency chain</text>
+<rect class="bx" x="230" y="960" width="340" height="60" rx="8"/><text class="ft" x="400" y="985" text-anchor="middle">Create data via API</text><text class="fs" x="400" y="1005" text-anchor="middle">API-based creation (current trial)</text>
+<polygon class="bx" points="400,1050 510,1090 400,1130 290,1090"/><text class="ft" x="400" y="1088" text-anchor="middle">API creation</text><text class="ft" x="400" y="1104" text-anchor="middle">works?</text>
+<rect class="bx" x="230" y="1170" width="340" height="60" rx="8"/><text class="ft" x="400" y="1195" text-anchor="middle">Prepare test data</text><text class="fs" x="400" y="1215" text-anchor="middle">listing: reuse, create if missing · fresh for creation</text>
+<rect class="bx" x="230" y="1260" width="340" height="60" rx="8"/><text class="ft" x="400" y="1285" text-anchor="middle">Run the scripts (local)</text><text class="fs" x="400" y="1305" text-anchor="middle">scripts first · MCP only for UI checks</text>
+<polygon class="bx" points="400,1350 510,1390 400,1430 290,1390"/><text class="ft" x="400" y="1395" text-anchor="middle">Result?</text>
+<rect class="bx" x="230" y="1480" width="340" height="60" rx="8"/><text class="ft" x="400" y="1505" text-anchor="middle">Record results</text><text class="fs" x="400" y="1525" text-anchor="middle">Actual Result · Status · results JSON</text>
+<rect class="bx" x="230" y="1570" width="340" height="60" rx="8"/><text class="ft" x="400" y="1595" text-anchor="middle">Publish report</text><text class="fs" x="400" y="1615" text-anchor="middle">HTML → EV-Docs → Drive link doc</text>
+<rect class="bx" x="230" y="1660" width="340" height="60" rx="8"/><text class="ft" x="400" y="1685" text-anchor="middle">Manually verify bugs</text><text class="fs" x="400" y="1705" text-anchor="middle">QA checks each bug in the app</text>
+<rect class="pl" x="270" y="1750" width="260" height="44" rx="22"/><text class="ft pt" x="400" y="1777" text-anchor="middle">Next cycle / regression</text>
+<rect class="bx" x="585" y="1060" width="210" height="60" rx="8"/><text class="ft" x="690" y="1085" text-anchor="middle">R&amp;D other approach</text><text class="fs" x="690" y="1105" text-anchor="middle">find another way to create data</text>
+<rect class="bx" x="600" y="1360" width="180" height="60" rx="8"/><text class="ft" x="690" y="1385" text-anchor="middle">Triage failure</text><text class="fs" x="690" y="1405" text-anchor="middle">trace · screenshot</text>
+<rect class="bx" x="600" y="1480" width="180" height="60" rx="8"/><text class="ft" x="690" y="1505" text-anchor="middle">Log as Bug</text><text class="fs" x="690" y="1525" text-anchor="middle">in execution report</text>
+<g class="ln" marker-end="url(#ar)">
+<line x1="400" y1="64" x2="400" y2="98"/><line x1="400" y1="160" x2="400" y2="188"/><line x1="400" y1="250" x2="400" y2="278"/>
+<line x1="400" y1="750" x2="400" y2="778"/><line x1="400" y1="840" x2="400" y2="868"/><line x1="400" y1="930" x2="400" y2="958"/>
+<line x1="400" y1="1020" x2="400" y2="1048"/><line x1="400" y1="1130" x2="400" y2="1168"/><line x1="400" y1="1230" x2="400" y2="1258"/><line x1="400" y1="1320" x2="400" y2="1348"/>
+<line x1="400" y1="1430" x2="400" y2="1478"/><line x1="400" y1="1540" x2="400" y2="1568"/><line x1="400" y1="1630" x2="400" y2="1658"/><line x1="400" y1="1720" x2="400" y2="1748"/>
+
+<line x1="510" y1="1090" x2="583" y2="1090"/><polyline points="690,1120 690,1200 572,1200"/>
+<line x1="510" y1="1390" x2="598" y2="1390"/><polyline points="690,1360 690,1290 572,1290"/><line x1="690" y1="1420" x2="690" y2="1478"/><line x1="600" y1="1510" x2="572" y2="1510"/>
+</g>
+
+<text class="lb" x="412" y="1154">Yes</text><text class="lb" x="546" y="1080" text-anchor="middle">No</text>
+<text class="lb" x="412" y="1460">Pass</text><text class="lb" x="554" y="1380" text-anchor="middle">Fail</text>
+<text class="lb" x="700" y="1330">script issue:</text><text class="lb" x="700" y="1346">fix, re-run</text><text class="lb" x="700" y="1455">app defect</text>
+<line class="br" x1="110" y1="280" x2="110" y2="650"/><text class="ph" x="100" y="465" text-anchor="end">Test cases</text><rect class="bx" x="230" y="280" width="340" height="60" rx="8"/><text class="ft" x="400" y="305" text-anchor="middle">Generate test cases using new process</text><text class="fs" x="400" y="325" text-anchor="middle">Google Sheet A–S · FE / BE tabs</text><polygon class="bx" points="400,370 510,410 400,450 290,410"/><text class="ft" x="400" y="406" text-anchor="middle">Old-process</text><text class="ft" x="400" y="422" text-anchor="middle">sheet exists?</text><rect class="bx" x="585" y="380" width="210" height="60" rx="8"/><text class="ft" x="690" y="405" text-anchor="middle">Generate difference sheet</text><text class="fs" x="690" y="425" text-anchor="middle">new cases vs old cases</text><rect class="bx" x="585" y="480" width="210" height="60" rx="8"/><text class="ft" x="690" y="505" text-anchor="middle">Review difference sheet</text><text class="fs" x="690" y="525" text-anchor="middle">add new cases and fixes</text><rect class="bx" x="230" y="480" width="340" height="60" rx="8"/><text class="ft" x="400" y="505" text-anchor="middle">Review new sheet</text><text class="fs" x="400" y="525" text-anchor="middle">read the full generated sheet</text><polygon class="bx" points="400,570 510,610 400,650 290,610"/><text class="ft" x="400" y="615" text-anchor="middle">Review OK?</text><g class="ln" marker-end="url(#ar)"><line x1="400" y1="340" x2="400" y2="368"/><line x1="510" y1="410" x2="583" y2="410"/><line x1="690" y1="440" x2="690" y2="478"/><line x1="400" y1="450" x2="400" y2="478"/><line x1="400" y1="540" x2="400" y2="568"/><line x1="400" y1="650" x2="400" y2="688"/></g><text class="lb" x="546" y="400" text-anchor="middle">Yes</text><text class="lb" x="412" y="470">No</text><text class="lb" x="546" y="600" text-anchor="middle">No</text><polyline class="ln" points="690,540 690,555 400,555"/><rect class="bx" x="585" y="580" width="210" height="60" rx="8"/><text class="ft" x="690" y="605" text-anchor="middle">Update new-process sheet</text><text class="fs" x="690" y="625" text-anchor="middle">add fixes and new cases</text><g class="ln" marker-end="url(#ar)"><line x1="510" y1="610" x2="583" y2="610"/><polyline points="690,640 690,720 572,720"/></g><text class="lb" x="412" y="674">Yes</text></svg>
+<figcaption>Test cases are written and approved before any script exists; scripts then carry out those cases. A failure loops back to the script when the test is wrong and becomes a Bug when the app is wrong.</figcaption></figure></section>
+
+<section class="card"><div class="section-label">Steps</div><h2 class="card-title">Each step in detail</h2>
+<div class="table-wrap"><table class="t"><thead><tr><th>Step</th><th>What happens</th><th>Skill / agent</th><th>Output</th></tr></thead><tbody><tr><td>Analyse and set up</td><td>Read the module&#39;s BUSINESS-RULES file, existing Tester Comments, frontend and backend code. Start the local servers.</td><td class="mono">qa-explorer (search)</td><td>Understanding of pages, fields, rules</td></tr><tr><td>Capture page design</td><td>On the first visit to a page (new process), record its design so later differences can be logged as Bugs.</td><td class="mono">Playwright MCP</td><td>Page design reference</td></tr><tr><td>Generate test cases using new process</td><td>Write cases in columns A–S, separate FE and BE tabs, General and Extended types, global rules (MT, tolerance, listing).</td><td class="mono">test-case-generation · qa-worker</td><td>Test-case Google Sheet</td></tr><tr><td>Generate difference sheet</td><td>Only when the page already has a sheet generated with the old process: compare the new cases with the old ones and list the differences in a difference sheet.</td><td class="mono">test-case-generation · qa-worker</td><td>Difference sheet</td></tr><tr><td>Review difference sheet</td><td>The QA reviews only the difference sheet, not the full test-case sheet, and adds the new test cases and fixes that are needed.</td><td class="mono">QA</td><td>New cases and fixes</td></tr><tr><td>Review new sheet</td><td>When no old-process sheet exists, the QA reads the full newly generated sheet and adds Tester Comments.</td><td class="mono">QA</td><td>Approved test cases</td></tr><tr><td>Update new-process sheet</td><td>If the review is not OK, the QA updates the cases (fixes and new cases) in the same sheet generated with the new process.</td><td class="mono">QA</td><td>Updated test-case sheet</td></tr><tr><td>Write Playwright scripts</td><td>Turn the approved cases into specs. Reuse page objects and helpers; select real dropdown options.</td><td class="mono">playwright-scripts · playwright-writer</td><td>Specs in tests/ or qa-tests/</td></tr><tr><td>Review the scripts</td><td>Check the new code against project standards and typecheck it.</td><td class="mono">qa-reviewer</td><td>Clean, reviewed scripts</td></tr><tr><td>Explain module chain</td><td>Map which records each page needs and in which order they must be created (module-wise chain), before any data is created.</td><td class="mono">qa-execution · main session</td><td>Module-wise data dependency chain</td></tr><tr><td>Create data via API</td><td>Try creating the chain&#39;s prerequisite data through the API.</td><td class="mono">qa-execution · api-testing</td><td>Prerequisite data (or fallback)</td></tr><tr><td>R&amp;D other approach</td><td>If API-based creation does not work, the QA researches another approach for test data creation.</td><td class="mono">QA (manual)</td><td>Alternative data-creation approach</td></tr><tr><td>Prepare test data</td><td>Check existing data with read-only queries. Listing cases may reuse existing data, but if the data a listing case needs does not exist it is created through the real app flows first. Creation and calculation cases always get fresh data.</td><td class="mono">qa-execution</td><td>Verified preconditions</td></tr><tr><td>Run the scripts</td><td>Run the spec on local: npx cross-env TEST_ENV=local playwright test. Playwright MCP only for design checks or failures a trace cannot explain.</td><td class="mono">qa-execution · test-runner</td><td>Pass / Fail per case</td></tr><tr><td>Triage failure</td><td>Read the failing output, trace and screenshot. A test-side problem is fixed and re-run; an app difference is a Bug.</td><td class="mono">test-runner</td><td>Fixed script or Bug</td></tr><tr><td>Record results</td><td>Write the real outcome in Actual Result and Status; update the results JSON. Never copy the Expected Result.</td><td class="mono">test-case-generation · docs-publisher</td><td>Updated sheet</td></tr><tr><td>Publish report</td><td>Build the HTML execution / bug report in Alchemy design, push it to EV-Docs, add the Drive link doc.</td><td class="mono">qa-publishing · qa-worker</td><td>Report link in Drive</td></tr><tr><td>Manually verify bugs</td><td>The QA manually checks in the real app that each reported bug actually happens.</td><td class="mono">QA (manual)</td><td>Confirmed bugs</td></tr></tbody></table></div></section>
+
+<section class="card"><div class="section-label">Standing rules</div><h2 class="card-title">Rules that apply at every step</h2><div class="rules"><div class="rule"><div class="rule-h">Local by default</div><p>All work runs on the local stack (Node 24.18.0). Testing needs the QA&#39;s approval for each task; Production is never used for changes.</p></div><div class="rule"><div class="rule-h">Tester Comments come first</div><p>Comments in the sheet are requirements. They update the cases and the module&#39;s BUSINESS-RULES file.</p></div><div class="rule"><div class="rule-h">Bug or Observation</div><p>An app defect is always a Bug. Observations (open questions, non-defects) stay in local docs only.</p></div><div class="rule"><div class="rule-h">One place for documents</div><p>Sheets and report link docs live in the module folder in Drive; HTML reports live in EV-Docs. No duplicates.</p></div></div></section>
+</main>
+<footer class="dash-footer"><div class="dash-footer-logo"><svg viewBox="0 0 20 20" fill="none" width="16" height="16" style="flex-shrink:0" aria-hidden="true">
+<defs><mask id="tfm" style="mask-type:alpha" maskUnits="userSpaceOnUse" x="0" y="0" width="20" height="20"><path d="M10 0L20 20H0L10 0Z" fill="white"/></mask></defs>
+<g mask="url(#tfm)"><path d="M10 0L20 20H0L10 0Z" fill="#D8D8D8"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M-7.45312 2.9248L24.4191 -2.76032L4.69667 10.4841L-7.45312 2.9248Z" fill="#F3645C"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M24.2153 -2.7075L21.7705 21.1798L4.77848 10.4186L24.2153 -2.7075Z" fill="#F9C55C"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M4.66783 10.3271L10.1759 13.7964L-0.674955 20.4146L4.66783 10.3271Z" fill="#1BBC9B"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M10.0982 13.7471L-0.617188 20.3794L20.0039 20.0062L10.0982 13.7471Z" fill="#446CB3"/></g></svg><span>Alchemy Technologies</span></div>
+<span>Prepared by Alchemy Technologies QA · Version 1 · 9 Dec 2026 · Confidential</span></footer>
+<script>
+document.querySelectorAll('[data-filter-table]').forEach(function(box){
+  var table=document.getElementById(box.getAttribute('data-filter-table'));if(!table)return;
+  var rows=[].slice.call(table.tBodies[0].rows);var note=box.querySelector('.count-note');
+  function apply(){var sel={};box.querySelectorAll('select[data-key]').forEach(function(s){if(s.value)sel[s.getAttribute('data-key')]=s.value});
+    var q=(box.querySelector('input[type=search]')||{}).value;q=(q||'').toLowerCase();var shown=0;
+    rows.forEach(function(r){var ok=Object.keys(sel).every(function(k){return (r.getAttribute('data-'+k)||'')===sel[k]})&&(!q||r.textContent.toLowerCase().indexOf(q)>=0);
+      r.style.display=ok?'':'none';if(ok)shown++});if(note)note.textContent=shown+' of '+rows.length+' shown'}
+  box.querySelectorAll('select,input').forEach(function(el){el.addEventListener('input',apply)});apply();
+  [].slice.call(table.tHead.rows[0].cells).forEach(function(th,i){var asc=true;th.title='Sort';th.addEventListener('click',function(){
+    rows.sort(function(a,b){var x=a.cells[i].innerText.trim(),y=b.cells[i].innerText.trim();var c=x.localeCompare(y,undefined,{numeric:true});return asc?c:-c});
+    asc=!asc;rows.forEach(function(r){table.tBodies[0].appendChild(r)})})});
+});</script>
+</body></html>
