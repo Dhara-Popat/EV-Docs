@@ -53,9 +53,10 @@ function updatedOf(file) {
   return new Date().toISOString().slice(0, 10);
 }
 
-// Embed screenshots as compressed JPEGs, then add the private GitHub link under each one (both idempotent).
-require('./embed-evidence').run(walk(ROOT, []).sort());
+// Add the private GitHub link under each screenshot caption, then remove the screenshot itself: reports keep
+// links only, never embedded images (both idempotent).
 require('./add-evidence-links').run(walk(ROOT, []).sort());
+require('./strip-screenshots').run(walk(ROOT, []).sort());
 
 const docs = walk(ROOT, []).sort().map(function (rel) {
   const folder = path.posix.dirname(rel);
