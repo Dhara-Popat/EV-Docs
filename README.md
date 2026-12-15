@@ -1,22 +1,18 @@
 # EV-Docs
 
-All HTML documentation for the EV project in one place: QA execution reports, trackers and other generated pages.
+General, reusable EV Automation documentation only: processes, global rules, automation guidelines, testing approach
+and flows, agent and command references. This repo is public: module-specific QA reports (quotation/DO, test
+execution, bug reports, trackers) and anything with client data are never pushed here; they stay in Google Drive only.
 
 - **Browse (rendered):** https://dhara-popat.github.io/EV-Docs/
 - **Link list:** [LINKS.csv](LINKS.csv).
-- **Google Drive:** HTML files are not stored in Drive. Each document has one Google Doc named
-  `<file-name> (GitHub link)` in the matching Drive folder, and it links here.
-
-## Folder structure
-
-The folders mirror the EV Google Drive folder (`1pfv_htsauxYUaMXOxs0S44UmV6FK0pnh`):
-
-```
-EV-QA-Doubts-and-Bugs-Tracker.html        Drive folder root
+- **Google Drive:** HTML files are not stored in Dr```
+EV-Agent-Model-Guide.html                 Drive folder root
+EV-Commands-Reference.html                Drive folder root
 EV-Automation-Docs/
-  DO/                                     DO module reports
-                                          (evidence screenshots are NOT stored here: they live in the private repo
-                                           Dhara-Popat/evergreen-automation under docs/qa/<module>/evidence/)
+  EV-Testing-Approach-FE-BE.html          testing approach (Drive: EV-Automation-Old-Process-Docs)
+EV-Testing-Flows/                         EV QA Testing Flow, versioned (old versions in versions/)
+```t/evergreen-automation under docs/qa/<module>/evidence/)
   Quotation/                              Quotation module reports
   <Module>/                               new modules: short module code, same as the Drive folder name
 ```
